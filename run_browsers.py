@@ -105,10 +105,11 @@ class EngineHandle:
             new_pids = sorted(after - before)
             self.root_pid = new_pids[0] if new_pids else None
         elif self.name == "camoufox":
-            before = set(self._find_pids("camoufox"))
+            # "camou" matches both names: the project is now called Camoucat.
+            before = set(self._find_pids("camou"))
             self.camoufox_cm = AsyncCamoufox(headless=True)
             self.browser = await self.camoufox_cm.__aenter__()
-            after = set(self._find_pids("camoufox"))
+            after = set(self._find_pids("camou"))
             new_pids = sorted(after - before)
             self.root_pid = new_pids[0] if new_pids else None
         elif self.name == "lightpanda":
@@ -152,6 +153,8 @@ class EngineHandle:
                 self.browser = await self.pw.chromium.connect_over_cdp(self.cdp_url)
         else:
             raise ValueError(f"Unknown engine: {self.name}")
+        if self.root_pid is None:
+            raise RuntimeError(f"{self.name}: browser process not found, memory would read 0")
 
     @staticmethod
     def _find_pids(substr: str) -> list[int]:

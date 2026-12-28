@@ -18,6 +18,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install engines
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           pip install -r requirements.txt
           playwright install --with-deps chromium-headless-shell firefox
@@ -26,7 +28,10 @@ jobs:
       - name: Plain HTTP
         run: python run_http.py --rounds 3
       - name: Browsers
-        run: python run_browsers.py --rounds 3 --suites 1,2a,2b,3
+        run: python run_browsers.py --rounds 3 chrome_headless_shell lightpanda blood_browser
+      - name: Camoufox
+        continue-on-error: true
+        run: python run_browsers.py --rounds 3 camoufox
       - name: Analyze
         run: python analyze.py
       - name: Push results to their own branch

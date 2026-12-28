@@ -96,6 +96,7 @@ python render_charts.py
 
 - `corpus.json`: 30 open public URLs and required substring assertions
 - `extract.py`: shared open-source HTML-to-Markdown extractor (`selectolax` + `html-to-markdown`)
+- `host.py`: host facts and process-tree memory (RSS, plus PSS on Linux)
 - `run_http.py`: Suites 1 and 3 for plain HTTP (`curl_cffi`)
 - `run_browsers.py`: Suites 1, 2A, 2B, and 3 for Chrome Headless Shell, Lightpanda, Blood Browser, and Camoufox
 - `analyze.py`: computes 3-round medians, word-set recall vs Chrome, and writes `results/summary.json`

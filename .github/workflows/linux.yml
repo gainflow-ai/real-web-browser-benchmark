@@ -1,0 +1,39 @@
+name: Linux x86_64 run
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      BENCH_OUT_DIR: ${{ github.workspace }}/results-linux-x86_64
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install engines
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium-headless-shell firefox
+          camoufox fetch
+          ./download_bins.sh
+      - name: Plain HTTP
+        run: python run_http.py --rounds 3
+      - name: Browsers
+        run: python run_browsers.py --rounds 3 --suites 1,2a,2b,3
+      - name: Analyze
+        run: python analyze.py
+      - name: Push results to their own branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "linux-results-${{ github.run_id }}"
+          git add results-linux-x86_64
+          git commit -m "Linux x86_64 results, run ${{ github.run_id }}"
+          git push origin HEAD

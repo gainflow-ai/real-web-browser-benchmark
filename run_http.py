@@ -6,7 +6,6 @@ import argparse
 import asyncio
 import json
 import pathlib
-import platform
 import resource
 import sys
 import time
@@ -15,9 +14,9 @@ from typing import Any
 from curl_cffi.requests import AsyncSession
 
 from extract import check_assertions, extract_md_and_plain, tokenize_words
+from host import OUT_DIR, host_info
 
 ROOT = pathlib.Path(__file__).resolve().parent
-OUT_DIR = ROOT / "results"
 RAW_MD_DIR = OUT_DIR / "raw_md"
 CORPUS = json.loads((ROOT / "corpus.json").read_text(encoding="utf-8"))
 
@@ -101,15 +100,8 @@ async def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     RAW_MD_DIR.mkdir(parents=True, exist_ok=True)
 
-    host_info = {
-        "platform": platform.platform(),
-        "machine": platform.machine(),
-        "python": platform.python_version(),
-        "rounds": args.rounds,
-        "run_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-    }
     (OUT_DIR / "host_info.json").write_text(
-        json.dumps(host_info, indent=2), encoding="utf-8"
+        json.dumps(host_info(args.rounds), indent=2), encoding="utf-8"
     )
 
     s1_rows: list[dict[str, Any]] = []

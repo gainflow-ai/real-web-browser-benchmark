@@ -7,7 +7,6 @@ import asyncio
 import json
 import os
 import pathlib
-import platform
 import subprocess
 import sys
 import time
@@ -17,9 +16,9 @@ from camoufox.async_api import AsyncCamoufox
 from playwright.async_api import Browser, Playwright, async_playwright
 
 from extract import check_assertions, extract_md_and_plain, tokenize_words
+from host import OUT_DIR, tree_memory_mib
 
 ROOT = pathlib.Path(__file__).resolve().parent
-OUT_DIR = ROOT / "results"
 RAW_MD_DIR = OUT_DIR / "raw_md"
 CORPUS = json.loads((ROOT / "corpus.json").read_text(encoding="utf-8"))
 BINS_DIR = pathlib.Path(os.environ.get("BENCH_BINS_DIR", str(ROOT / "bins")))
@@ -68,42 +67,6 @@ def resolve_binary(prefix: str) -> pathlib.Path:
             f"Missing binary matching '{prefix}*' in {BINS_DIR}. Run ./download_bins.sh or set BENCH_BINS_DIR."
         )
     return matches[0]
-
-
-def process_tree_rss_mib(root_pid: int) -> float:
-    """Sum RSS (MiB) of root_pid and all its descendant processes via `ps`."""
-    try:
-        out = subprocess.check_output(
-            ["ps", "-axo", "pid=,ppid=,rss="],
-            text=True,
-            stderr=subprocess.DEVNULL,
-        )
-    except Exception:
-        return 0.0
-    children: dict[int, list[int]] = {}
-    rss_kb: dict[int, int] = {}
-    for line in out.splitlines():
-        parts = line.split()
-        if len(parts) != 3:
-            continue
-        try:
-            pid, ppid, rss = int(parts[0]), int(parts[1]), int(parts[2])
-        except ValueError:
-            continue
-        rss_kb[pid] = rss
-        children.setdefault(ppid, []).append(pid)
-
-    total_kb = 0
-    stack = [root_pid]
-    seen: set[int] = set()
-    while stack:
-        p = stack.pop()
-        if p in seen:
-            continue
-        seen.add(p)
-        total_kb += rss_kb.get(p, 0)
-        stack.extend(children.get(p, []))
-    return round(total_kb / 1024.0, 1)
 
 
 def find_chrome_headless_shell() -> str | None:
@@ -206,10 +169,10 @@ class EngineHandle:
                     pass
         return pids
 
-    def rss_mib(self) -> float:
+    def memory(self) -> tuple[float, float | None]:
         if self.root_pid is None:
-            return 0.0
-        return process_tree_rss_mib(self.root_pid)
+            return 0.0, None
+        return tree_memory_mib(self.root_pid)
 
     async def stop(self) -> None:
         try:
@@ -265,8 +228,9 @@ async def render_page(
         if settle > 0:
             await asyncio.sleep(settle / 1000.0)
         raw_html = await page.content()
-        rss = handle.rss_mib()
+        # Clock stops before memory is read, so reading /proc never counts as page time.
         elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+        rss, pss = handle.memory()
         md, plain = extract_md_and_plain(raw_html)
         ok_assert, missing = check_assertions(item, raw_html, md, plain)
         row = {
@@ -278,7 +242,9 @@ async def render_page(
             "status": status,
             "error": None,
             "elapsed_ms": elapsed_ms,
+            "settle_ms": settle,
             "rss_mib": rss,
+            "pss_mib": pss,
             "html_bytes": len(raw_html.encode("utf-8", errors="ignore")),
             "md_chars": len(md),
             "word_count": len(tokenize_words(md)),
@@ -288,6 +254,7 @@ async def render_page(
         return row, md
     except Exception as exc:
         elapsed_ms = round((time.perf_counter() - t0) * 1000, 1)
+        rss, pss = handle.memory()
         row = {
             "engine": handle.name,
             "round": round_num,
@@ -297,7 +264,8 @@ async def render_page(
             "status": None,
             "error": f"{type(exc).__name__}: {str(exc)[:220]}",
             "elapsed_ms": elapsed_ms,
-            "rss_mib": handle.rss_mib(),
+            "rss_mib": rss,
+            "pss_mib": pss,
             "html_bytes": 0,
             "md_chars": 0,
             "word_count": 0,
@@ -365,12 +333,12 @@ async def run_suite1(engine_name: str, rounds: int) -> list[dict[str, Any]]:
     return rows
 
 
-async def run_suite2a_persistent_tab(engine_name: str) -> dict[str, Any]:
+async def run_suite2a_persistent_tab(engine_name: str, run: int) -> dict[str, Any]:
     """Suite 2A: 30 sequential goto() calls in ONE persistent tab."""
     handle = EngineHandle(engine_name)
     await handle.start()
     samples: list[dict[str, Any]] = []
-    baseline_rss = handle.rss_mib()
+    baseline_rss, baseline_pss = handle.memory()
     try:
         assert handle.browser is not None
         ctx = await handle.browser.new_context(viewport={"width": 1280, "height": 720})
@@ -389,8 +357,8 @@ async def run_suite2a_persistent_tab(engine_name: str) -> dict[str, Any]:
                 ok = needle.lower() in html.lower()
             except Exception as exc:
                 err = f"{type(exc).__name__}: {str(exc)[:180]}"
-            rss = handle.rss_mib()
             ms = round((time.perf_counter() - t0) * 1000, 1)
+            rss, pss = handle.memory()
             samples.append(
                 {
                     "step": step,
@@ -399,6 +367,7 @@ async def run_suite2a_persistent_tab(engine_name: str) -> dict[str, Any]:
                     "html_len": html_len,
                     "ms": ms,
                     "rss_mib": rss,
+                    "pss_mib": pss,
                     "error": err,
                 }
             )
@@ -418,28 +387,31 @@ async def run_suite2a_persistent_tab(engine_name: str) -> dict[str, Any]:
     summary = {
         "engine": engine_name,
         "mode": "persistent_tab",
+        "run": run,
         "baseline_rss_mib": baseline_rss,
+        "baseline_pss_mib": baseline_pss,
         "steps_completed": sum(1 for s in samples if s.get("ok")),
         "steps_attempted": len(samples),
         "rss_step_1": samples[0].get("rss_mib") if samples else None,
         "rss_step_15": samples[14].get("rss_mib") if len(samples) >= 15 else None,
         "rss_step_30": samples[29].get("rss_mib") if len(samples) >= 30 else None,
         "peak_rss_mib": max((s.get("rss_mib") or 0 for s in samples), default=0),
+        "peak_pss_mib": max((s["pss_mib"] for s in samples if s.get("pss_mib")), default=None),
         "samples": samples,
     }
-    (OUT_DIR / f"suite2a_{engine_name}.json").write_text(
+    (OUT_DIR / f"suite2a_{engine_name}.r{run}.json").write_text(
         json.dumps(summary, indent=2), encoding="utf-8"
     )
     return summary
 
 
-async def run_suite2b_fresh_context(engine_name: str) -> dict[str, Any]:
+async def run_suite2b_fresh_context(engine_name: str, run: int) -> dict[str, Any]:
     """Suite 2B: 30 sequential navigations closing & recreating context (or CDP session for Lightpanda) each step."""
     use_fresh_cdp = engine_name == "lightpanda"
     handle = EngineHandle(engine_name)
     await handle.start(connect_browser=not use_fresh_cdp)
     samples: list[dict[str, Any]] = []
-    baseline_rss = handle.rss_mib()
+    baseline_rss, baseline_pss = handle.memory()
     try:
         for step in range(1, 31):
             pid, url, needle = REUSE_URLS[(step - 1) % len(REUSE_URLS)]
@@ -476,8 +448,8 @@ async def run_suite2b_fresh_context(engine_name: str) -> dict[str, Any]:
                         await browser.close()
                     except Exception:
                         pass
-            rss = handle.rss_mib()
             ms = round((time.perf_counter() - t0) * 1000, 1)
+            rss, pss = handle.memory()
             samples.append(
                 {
                     "step": step,
@@ -486,6 +458,7 @@ async def run_suite2b_fresh_context(engine_name: str) -> dict[str, Any]:
                     "html_len": html_len,
                     "ms": ms,
                     "rss_mib": rss,
+                    "pss_mib": pss,
                     "error": err,
                 }
             )
@@ -502,34 +475,39 @@ async def run_suite2b_fresh_context(engine_name: str) -> dict[str, Any]:
     summary = {
         "engine": engine_name,
         "mode": "fresh_cdp_session" if use_fresh_cdp else "fresh_context",
+        "run": run,
         "baseline_rss_mib": baseline_rss,
+        "baseline_pss_mib": baseline_pss,
         "steps_completed": sum(1 for s in samples if s.get("ok")),
         "steps_attempted": len(samples),
         "rss_step_1": samples[0].get("rss_mib") if samples else None,
         "rss_step_15": samples[14].get("rss_mib") if len(samples) >= 15 else None,
         "rss_step_30": samples[29].get("rss_mib") if len(samples) >= 30 else None,
         "peak_rss_mib": max((s.get("rss_mib") or 0 for s in samples), default=0),
+        "peak_pss_mib": max((s["pss_mib"] for s in samples if s.get("pss_mib")), default=None),
         "samples": samples,
     }
-    (OUT_DIR / f"suite2b_{engine_name}.json").write_text(
+    (OUT_DIR / f"suite2b_{engine_name}.r{run}.json").write_text(
         json.dumps(summary, indent=2), encoding="utf-8"
     )
     return summary
 
 
-async def run_suite3_concurrent(engine_name: str) -> dict[str, Any]:
+async def run_suite3_concurrent(engine_name: str, run: int) -> dict[str, Any]:
     """Suite 3: 4 concurrent pages across 12 mixed real URLs."""
     handle = EngineHandle(engine_name)
     await handle.start()
-    peak_rss = handle.rss_mib()
+    peak_rss, peak_pss = handle.memory()
     stop_poll = asyncio.Event()
 
     async def poll_rss() -> None:
-        nonlocal peak_rss
+        nonlocal peak_rss, peak_pss
         while not stop_poll.is_set():
-            cur = handle.rss_mib()
-            if cur > peak_rss:
-                peak_rss = cur
+            # In a thread: reading PSS of a large tree must not stall the page loads.
+            rss, pss = await asyncio.to_thread(handle.memory)
+            peak_rss = max(peak_rss, rss)
+            if pss is not None:
+                peak_pss = max(peak_pss or 0, pss)
             await asyncio.sleep(0.15)
 
     poll_task = asyncio.create_task(poll_rss())
@@ -560,27 +538,30 @@ async def run_suite3_concurrent(engine_name: str) -> dict[str, Any]:
         "wall_seconds": wall,
         "pages_per_sec": round(len(rows) / wall, 2) if wall > 0 else 0,
         "peak_rss_mib": peak_rss,
+        "peak_pss_mib": peak_pss,
     }
-    (OUT_DIR / f"suite3_{engine_name}.json").write_text(
+    (OUT_DIR / f"suite3_{engine_name}.r{run}.json").write_text(
         json.dumps(summary, indent=2), encoding="utf-8"
     )
     print(f"[S3:{engine_name:21s}] DONE: {summary}")
     return summary
 
 
-async def run_suite3_lightpanda_4conn() -> dict[str, Any]:
+async def run_suite3_lightpanda_4conn(run: int) -> dict[str, Any]:
     """Suite 3 for Lightpanda using 4 separate CDP connections to 1 lightpanda serve daemon."""
     handle = EngineHandle("lightpanda", port=9345)
     await handle.start(connect_browser=False)
-    peak_rss = handle.rss_mib()
+    peak_rss, peak_pss = handle.memory()
     stop_poll = asyncio.Event()
 
     async def poll_rss() -> None:
-        nonlocal peak_rss
+        nonlocal peak_rss, peak_pss
         while not stop_poll.is_set():
-            cur = handle.rss_mib()
-            if cur > peak_rss:
-                peak_rss = cur
+            # In a thread: reading PSS of a large tree must not stall the page loads.
+            rss, pss = await asyncio.to_thread(handle.memory)
+            peak_rss = max(peak_rss, rss)
+            if pss is not None:
+                peak_pss = max(peak_pss or 0, pss)
             await asyncio.sleep(0.15)
 
     poll_task = asyncio.create_task(poll_rss())
@@ -628,8 +609,9 @@ async def run_suite3_lightpanda_4conn() -> dict[str, Any]:
         "wall_seconds": wall,
         "pages_per_sec": round(len(rows) / wall, 2) if wall > 0 else 0,
         "peak_rss_mib": peak_rss,
+        "peak_pss_mib": peak_pss,
     }
-    (OUT_DIR / "suite3_lightpanda_4conn.json").write_text(
+    (OUT_DIR / f"suite3_lightpanda_4conn.r{run}.json").write_text(
         json.dumps(summary, indent=2), encoding="utf-8"
     )
     print(f"[S3:lightpanda_4conn    ] DONE: {summary}")
@@ -655,14 +637,15 @@ async def main() -> None:
         print(f"\n==================== {eng} ====================")
         if "1" in suites:
             await run_suite1(eng, args.rounds)
-        if "2a" in suites:
-            await run_suite2a_persistent_tab(eng)
-        if "2b" in suites:
-            await run_suite2b_fresh_context(eng)
-        if "3" in suites:
-            await run_suite3_concurrent(eng)
-            if eng == "lightpanda":
-                await run_suite3_lightpanda_4conn()
+        for run in range(1, args.rounds + 1):
+            if "2a" in suites:
+                await run_suite2a_persistent_tab(eng, run)
+            if "2b" in suites:
+                await run_suite2b_fresh_context(eng, run)
+            if "3" in suites:
+                await run_suite3_concurrent(eng, run)
+                if eng == "lightpanda":
+                    await run_suite3_lightpanda_4conn(run)
 
 
 if __name__ == "__main__":

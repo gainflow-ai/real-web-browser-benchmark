@@ -1,38 +1,44 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Download release binaries for Blood Browser (0.1.12) and Lightpanda (1.0.11)
-# into ./bins/ (or $BENCH_BINS_DIR).
+# Download the release binaries of Blood Browser 0.1.12 and Lightpanda 1.0.11
+# into ./bins/ (or $BENCH_BINS_DIR) and check them against the published SHA256.
 
 BINS_DIR="${BENCH_BINS_DIR:-$(cd "$(dirname "$0")" && pwd)/bins}"
 mkdir -p "$BINS_DIR"
 
-OS="$(uname -s)"
-ARCH="$(uname -m)"
+case "$(uname -s) $(uname -m)" in
+  "Darwin arm64")
+    BLOOD=blood-browser-macos-arm64
+    BLOOD_SHA=e8fdd3185fa9eb95e19add2e6353cba49a078b5eebcf002f58f352f638d185bd
+    LP=lightpanda-aarch64-macos
+    LP_SHA=0abcfce928daa82d7ff7235351abc5b3f4fe906f5ce7a87d3765cced1e01ca53 ;;
+  "Linux x86_64")
+    BLOOD=blood-browser-linux-x64
+    BLOOD_SHA=8671c280575f8b568869f02c2dc51c84338bcbe4a8cd6ff359641ea9d3a6fd2c
+    LP=lightpanda-x86_64-linux
+    LP_SHA=8734662871929c56651670a4ce382d5a08e8aa701db5cff333fff8296a1ec120 ;;
+  "Linux aarch64")
+    BLOOD=blood-browser-linux-arm64
+    BLOOD_SHA=8280d911ca4b123d770bdae730066028b949377da358ce9e8a40d217397af449
+    LP=lightpanda-aarch64-linux
+    LP_SHA=8b0f4797f8a9f90bcfa8e76b7bf05603395df282cd9fd171df0d522a792de43e ;;
+  *)
+    echo "Unsupported platform: $(uname -s) $(uname -m)" >&2
+    exit 1 ;;
+esac
 
-if [[ "$OS" == "Darwin" && "$ARCH" == "arm64" ]]; then
-  BLOOD_ASSET="blood-browser-macos-arm64"
-  LP_ASSET="lightpanda-aarch64-macos"
-elif [[ "$OS" == "Linux" && "$ARCH" == "x86_64" ]]; then
-  BLOOD_ASSET="blood-browser-linux-x86_64"
-  LP_ASSET="lightpanda-x86_64-linux"
-elif [[ "$OS" == "Linux" && "$ARCH" == "aarch64" ]]; then
-  BLOOD_ASSET="blood-browser-linux-arm64"
-  LP_ASSET="lightpanda-aarch64-linux"
-else
-  echo "Unsupported platform: ${OS} ${ARCH}" >&2
-  exit 1
-fi
+check() { echo "$2  $1" | shasum -a 256 -c -; }
 
-echo "Downloading Blood Browser v0.1.12 (${BLOOD_ASSET})..."
-curl -fL "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.12/${BLOOD_ASSET}" \
-  -o "${BINS_DIR}/${BLOOD_ASSET}"
-chmod +x "${BINS_DIR}/${BLOOD_ASSET}"
+cd "$BINS_DIR"
+curl -fL --retry 3 -o "$BLOOD.gz" \
+  "https://github.com/context-dot-dev/blood-browser/releases/download/v0.1.12/$BLOOD.gz"
+check "$BLOOD.gz" "$BLOOD_SHA"
+gunzip -f "$BLOOD.gz"
 
-echo "Downloading Lightpanda v1.0.11 (${LP_ASSET})..."
-curl -fL "https://github.com/lightpanda-io/browser/releases/download/v1.0.11/${LP_ASSET}" \
-  -o "${BINS_DIR}/${LP_ASSET}"
-chmod +x "${BINS_DIR}/${LP_ASSET}"
+curl -fL --retry 3 -o "$LP" \
+  "https://github.com/lightpanda-io/browser/releases/download/1.0.11/$LP"
+check "$LP" "$LP_SHA"
 
-echo "Done. Binaries saved to ${BINS_DIR}:"
-ls -lh "${BINS_DIR}/${BLOOD_ASSET}" "${BINS_DIR}/${LP_ASSET}"
+chmod +x "$BLOOD" "$LP"
+ls -lh "$BLOOD" "$LP"

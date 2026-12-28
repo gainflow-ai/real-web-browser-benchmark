@@ -2,5 +2,5 @@ __pycache__/
 *.pyc
 .venv/
 bins/
-results/raw_md/
+raw_md/
 .DS_Store

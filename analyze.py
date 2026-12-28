@@ -10,9 +10,9 @@ import statistics
 from typing import Any
 
 from extract import tokenize_words
+from host import OUT_DIR as RES
 
 ROOT = pathlib.Path(__file__).resolve().parent
-RES = ROOT / "results"
 RAW_MD = RES / "raw_md"
 CORPUS = json.loads((ROOT / "corpus.json").read_text(encoding="utf-8"))
 BINS_DIR = pathlib.Path(os.environ.get("BENCH_BINS_DIR", str(ROOT / "bins")))
@@ -60,6 +60,65 @@ def load_json(path: pathlib.Path) -> dict[str, Any] | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+# Fixed sleep after load in run_browsers.py, for result files without settle_ms.
+SETTLE_MS = {"static_docs": 0, "modern_web": 500, "csr_spa": 2000}
+
+
+def net_ms(row: dict[str, Any]) -> float:
+    """Page time without the scripted sleep. Plain HTTP never sleeps."""
+    if row["engine"] == "http_curl_cffi":
+        return float(row["elapsed_ms"])
+    return float(row["elapsed_ms"]) - row.get("settle_ms", SETTLE_MS[row["category"]])
+
+
+def median_or_none(vals: list[float]) -> float | None:
+    return round(statistics.median(vals), 1) if vals else None
+
+
+def load_runs(stem: str) -> list[dict[str, Any]]:
+    """Every run of a suite, or the single unnumbered file of older results."""
+    paths = sorted(RES.glob(f"{stem}.r*.json")) or [RES / f"{stem}.json"]
+    return [d for p in paths if (d := load_json(p))]
+
+
+def middle_run(runs: list[dict[str, Any]]) -> dict[str, Any]:
+    """The run with the median peak RSS, shown in charts; all runs are listed too."""
+    return sorted(runs, key=lambda r: r["peak_rss_mib"])[(len(runs) - 1) // 2]
+
+
+def memory_suite(stem: str) -> dict[str, Any] | None:
+    runs = load_runs(stem)
+    if not runs:
+        return None
+    d = middle_run(runs)
+    return {
+        "mode": d["mode"],
+        "baseline_rss_mib": d["baseline_rss_mib"],
+        "steps_completed": d["steps_completed"],
+        "steps_attempted": d["steps_attempted"],
+        "rss_step_1": d["rss_step_1"],
+        "rss_step_15": d["rss_step_15"],
+        "rss_step_30": d["rss_step_30"],
+        "peak_rss_mib": d["peak_rss_mib"],
+        "peak_pss_mib": d.get("peak_pss_mib"),
+        "runs": [
+            {
+                "steps_completed": r["steps_completed"],
+                "rss_step_30": r["rss_step_30"],
+                "peak_rss_mib": r["peak_rss_mib"],
+                "peak_pss_mib": r.get("peak_pss_mib"),
+                "failed": [s["id"] for s in r["samples"] if "id" in s and not s["ok"]],
+            }
+            for r in runs
+        ],
+        "rss_series": [
+            {k: s.get(k) for k in ("step", "id", "ok", "ms", "rss_mib", "pss_mib")}
+            for s in d["samples"]
+            if "rss_mib" in s
+        ],
+    }
+
+
 def main() -> None:
     # Build Chrome ground-truth token sets per (round, id) and merged per id
     chrome_raw = load_jsonl(RAW_MD / "suite1_chrome_headless_shell.jsonl")
@@ -94,6 +153,9 @@ def main() -> None:
                 else:
                     toks = tokenize_words(md)
                     rec_val = round(len(gt & toks) / max(len(gt), 1), 3)
+                recalls.append(rec_val)
+            elif r["assertions_ok"] and not raw_rows and r.get("recall_vs_chrome") is not None:
+                rec_val = r["recall_vs_chrome"]  # published results carry no page text
                 recalls.append(rec_val)
             r_copy = dict(r)
             r_copy["recall_vs_chrome"] = rec_val
@@ -145,6 +207,7 @@ def main() -> None:
                 "passed_rounds": len(ok_u),
                 "total_rounds": len(urows),
                 "median_ms": med_ms,
+                "median_net_ms": median_or_none([net_ms(r) for r in ok_u]),
                 "median_recall": (
                     round(statistics.median([r["recall_vs_chrome"] for r in ok_u if r["recall_vs_chrome"] is not None]), 3)
                     if any(r["recall_vs_chrome"] is not None for r in ok_u)
@@ -172,57 +235,27 @@ def main() -> None:
             "median_recall_vs_chrome": round(statistics.median(recalls), 3) if recalls else None,
             "p10_recall_vs_chrome": pctile(recalls, 10) if recalls else None,
             "peak_rss_mib": max(rss_vals) if rss_vals else None,
+            "peak_pss_mib": max((r["pss_mib"] for r in enriched_rows if r.get("pss_mib")), default=None),
         }
+
+    # Same pages for every engine: the ones plain HTTP passed, without the sleep.
+    http_pages = [
+        u["engines"]
+        for u in per_url_medians.values()
+        if u["engines"].get("http_curl_cffi", {}).get("median_ms") is not None
+    ]
+    for eng, entry in suite1_summary.items():
+        entry["http_pages_net_p50_ms"] = median_or_none(
+            [e[eng]["median_net_ms"] for e in http_pages if e[eng]["median_net_ms"] is not None]
+        )
 
     suite2a: dict[str, Any] = {}
     suite2b: dict[str, Any] = {}
     for eng in BROWSERS:
-        d2a = load_json(RES / f"suite2a_{eng}.json")
-        if d2a:
-            suite2a[eng] = {
-                "mode": d2a["mode"],
-                "baseline_rss_mib": d2a["baseline_rss_mib"],
-                "steps_completed": d2a["steps_completed"],
-                "steps_attempted": d2a["steps_attempted"],
-                "rss_step_1": d2a["rss_step_1"],
-                "rss_step_15": d2a["rss_step_15"],
-                "rss_step_30": d2a["rss_step_30"],
-                "peak_rss_mib": d2a["peak_rss_mib"],
-                "rss_series": [
-                    {
-                        "step": s["step"],
-                        "id": s.get("id"),
-                        "ok": bool(s.get("ok")),
-                        "ms": s.get("ms"),
-                        "rss_mib": s.get("rss_mib"),
-                    }
-                    for s in d2a.get("samples", [])
-                    if "step" in s and "rss_mib" in s
-                ],
-            }
-        d2b = load_json(RES / f"suite2b_{eng}.json")
-        if d2b:
-            suite2b[eng] = {
-                "mode": d2b["mode"],
-                "baseline_rss_mib": d2b["baseline_rss_mib"],
-                "steps_completed": d2b["steps_completed"],
-                "steps_attempted": d2b["steps_attempted"],
-                "rss_step_1": d2b["rss_step_1"],
-                "rss_step_15": d2b["rss_step_15"],
-                "rss_step_30": d2b["rss_step_30"],
-                "peak_rss_mib": d2b["peak_rss_mib"],
-                "rss_series": [
-                    {
-                        "step": s["step"],
-                        "id": s.get("id"),
-                        "ok": bool(s.get("ok")),
-                        "ms": s.get("ms"),
-                        "rss_mib": s.get("rss_mib"),
-                    }
-                    for s in d2b.get("samples", [])
-                    if "step" in s and "rss_mib" in s
-                ],
-            }
+        if d2a := memory_suite(f"suite2a_{eng}"):
+            suite2a[eng] = d2a
+        if d2b := memory_suite(f"suite2b_{eng}"):
+            suite2b[eng] = d2b
 
     suite3: dict[str, Any] = {}
     for key in [
@@ -233,19 +266,27 @@ def main() -> None:
         "blood_browser",
         "camoufox",
     ]:
-        d3 = load_json(RES / f"suite3_{key}.json")
-        if d3:
-            suite3[key] = d3
+        if runs := load_runs(f"suite3_{key}"):
+            suite3[key] = {
+                **middle_run(runs),
+                "runs": [
+                    {k: r.get(k) for k in ("assertions_ok", "wall_seconds", "peak_rss_mib", "peak_pss_mib")}
+                    for r in runs
+                ],
+            }
 
     blood_bin = next(iter(sorted(BINS_DIR.glob("blood-browser*"))), None)
     lp_bin = next(iter(sorted(BINS_DIR.glob("lightpanda*"))), None)
 
+    host = load_json(RES / "host_info.json") or {}
+    packages = host.get("packages", {})
+    previous = load_json(RES / "summary.json") or {}
     summary = {
-        "run_date": "2026-12-28",
-        "host": load_json(RES / "host_info.json") or {},
+        "run_date": host.get("run_utc", "")[:10],
+        "host": host,
         "extractor": {
-            "parser": "selectolax 1.0.2 (Lexbor)",
-            "markdown": "html-to-markdown 3.24.0 (Rust)",
+            "parser": f"selectolax {packages.get('selectolax', '1.0.2')} (Lexbor)",
+            "markdown": f"html-to-markdown {packages.get('html-to-markdown', '3.24.0')} (Rust)",
         },
         "binaries": {
             "blood_browser": {
@@ -259,8 +300,8 @@ def main() -> None:
                 "sha256": sha256_file(lp_bin) if lp_bin else None,
             },
             "chrome_headless_shell": {"version": "chromium_headless_shell-1255"},
-            "camoufox": {"version": "0.5"},
-            "http_curl_cffi": {"version": "curl_cffi 0.17.0"},
+            "camoufox": {"version": packages.get("camoufox", "0.5")},
+            "http_curl_cffi": {"version": f"curl_cffi {packages.get('curl_cffi', '0.17.0')}"},
         },
         "corpus": {
             "total_urls": len(CORPUS),
@@ -277,13 +318,15 @@ def main() -> None:
         "per_url": per_url_medians,
     }
 
+    if blood_bin is None and previous:
+        summary["binaries"] = previous["binaries"]  # re-analysis without the binaries
     (RES / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print("Wrote", RES / "summary.json")
     for eng, s in suite1_summary.items():
         print(
             f"  S1 {eng:21s}: runs={s['runs_passed']:2d}/{s['total_runs']} "
             f"urls={s['urls_passed_majority']:2d}/30 "
-            f"p50={s['p50_ms_url_medians']}ms p95={s['p95_ms_url_medians']}ms "
+            f"p50={s['p50_ms_url_medians']}ms same_pages_net={s['http_pages_net_p50_ms']}ms p95={s['p95_ms_url_medians']}ms "
             f"recall={s['median_recall_vs_chrome']} rss={s['peak_rss_mib']}MiB "
             f"det_fail={s['deterministic_failures']}"
         )

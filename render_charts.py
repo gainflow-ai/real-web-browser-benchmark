@@ -289,8 +289,8 @@ def build_suite1_chart_html(summary: dict[str, Any]) -> str:
         ("blood_browser", "Blood Browser 0.1.12", "Blood + custom JS interpreter", False),
         ("camoufox", "Camoufox 0.5", "Firefox-based headless browser", False),
     ]
-    max_ms = max(float(s1[k]["p95_ms_url_medians"] or 1000) for k, *_ in order if k in s1)
-    axis_max = int(math.ceil(max_ms / 2000.0) * 2000)
+    max_ms = max(float(s1[k]["http_pages_net_p50_ms"] or 1000) for k, *_ in order if k in s1)
+    axis_max = int(math.ceil(max_ms / 1000.0) * 1000)
 
     rows_html = []
     for key, name, tag, accent in order:
@@ -298,14 +298,13 @@ def build_suite1_chart_html(summary: dict[str, Any]) -> str:
         if not d:
             continue
         p50 = float(d["p50_ms_url_medians"] or 0)
-        p95 = float(d["p95_ms_url_medians"] or 0)
-        p50_pct = min(100.0, (p50 / axis_max) * 100.0)
-        p95_pct = min(100.0, (p95 / axis_max) * 100.0)
+        same = float(d["http_pages_net_p50_ms"] or 0)
+        same_pct = min(100.0, (same / axis_max) * 100.0)
         cats = d["by_category_urls"]
         cat_str = f"{cats['static_docs']['ok']}/10 · {cats['modern_web']['ok']}/12 · {cats['csr_spa']['ok']}/8"
         bar_cls = "accent" if key == "http_curl_cffi" else ("lp" if key == "lightpanda" else ("blood" if key == "blood_browser" else "ink"))
         p50_s = f"{p50:,.0f} ms" if p50 < 1000 else f"{p50 / 1000:.2f} s"
-        p95_s = f"{p95:,.0f} ms" if p95 < 1000 else f"{p95 / 1000:.2f} s"
+        same_s = f"{same:,.0f} ms" if same < 1000 else f"{same / 1000:.2f} s"
         rss_s = f"{round(float(d['peak_rss_mib'] or 0)):,} MiB"
         runs_s = f"{d['runs_passed']}/{d['total_runs']}"
         urls_s = f"{d['urls_passed_majority']}/30"
@@ -319,24 +318,22 @@ def build_suite1_chart_html(summary: dict[str, Any]) -> str:
           <td class="num mono-sm">{cat_str}</td>
           <td class="bar-cell">
             <div class="track">
-              <div class="bar-p50" style="width:{p50_pct:.2f}%"></div>
-              <div class="bar-p95" style="left:{p50_pct:.2f}%;width:{max(0.0, p95_pct - p50_pct):.2f}%"></div>
+              <div class="bar" style="width:{same_pct:.2f}%"></div>
             </div>
           </td>
-          <td class="num"><b>{p50_s}</b></td>
-          <td class="num muted">{p95_s}</td>
+          <td class="num"><b>{same_s}</b></td>
+          <td class="num muted">{p50_s}</td>
           <td class="num"><b>{rss_s}</b></td>
         </tr>
         """)
 
     ticks = "".join(
         f'<span style="left:{(t / axis_max) * 100:.1f}%">{int(t / 1000)} s</span>'
-        for t in range(0, axis_max + 1, 2000)
+        for t in range(0, axis_max + 1, 1000)
     )
 
-    http_share = round(
-        (s1.get("http_curl_cffi", {}).get("urls_passed_majority", 0) / max(summary["corpus"]["total_urls"], 1)) * 100
-    )
+    http_ok = s1["http_curl_cffi"]["urls_passed_majority"]
+    total_urls = summary["corpus"]["total_urls"]
 
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
     {font_face_css()}
@@ -346,9 +343,10 @@ def build_suite1_chart_html(summary: dict[str, Any]) -> str:
       font: 500 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em;
       color: var(--muted); text-align: left; padding: 0 10px 12px; border-bottom: 1px solid var(--line);
     }}
-    thead th.num {{ text-align: right; }}
+    thead th.num {{ text-align: right; font-size: 11px; }}
     tbody td {{ padding: 15px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }}
     tbody tr:last-child td {{ border-bottom: none; }}
+    .ename, .etag {{ white-space: nowrap; }}
     .ename {{ font: 600 15px/1.2 var(--sans); color: var(--ink); }}
     .etag {{ font: 400 12px/1.25 var(--sans); color: var(--muted); margin-top: 2px; }}
     .num {{ text-align: right; font: 400 14px/1.2 var(--mono); white-space: nowrap; }}
@@ -356,26 +354,20 @@ def build_suite1_chart_html(summary: dict[str, Any]) -> str:
     .num small {{ display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }}
     .num.muted {{ color: var(--muted); }}
     .mono-sm {{ font-size: 12px; color: var(--muted); }}
-    .bar-cell {{ width: 290px; }}
+    .bar-cell {{ width: 270px; }}
     .axis {{ position: relative; height: 14px; }}
     .axis span {{ position: absolute; transform: translateX(-50%); font-size: 10px; white-space: nowrap; }}
     .axis span:first-child {{ transform: none; }}
     .axis span:last-child {{ transform: translateX(-100%); }}
     .track {{ position: relative; height: 12px; background: var(--sunken); border-radius: 6px; }}
-    .bar-p50 {{ position: absolute; left: 0; top: 0; height: 12px; border-radius: 6px 0 0 6px; background: var(--ink); }}
-    .bar-p95 {{ position: absolute; top: 0; height: 12px; border-radius: 0 6px 6px 0; box-shadow: inset 0 0 0 1.5px var(--ink); }}
-    .row-accent .bar-p50, .row-lp .bar-p50 {{ background: var(--accent); }}
-    .row-accent .bar-p95, .row-lp .bar-p95 {{ box-shadow: inset 0 0 0 1.5px var(--accent); }}
-    .row-blood .bar-p50 {{ background: var(--danger); }}
-    .row-blood .bar-p95 {{ box-shadow: inset 0 0 0 1.5px var(--danger); }}
-    .legend-bar {{ display: flex; gap: 18px; margin-top: 12px; font: 400 12px/1 var(--mono); color: var(--muted); }}
-    .box-solid {{ display: inline-block; width: 14px; height: 8px; background: var(--ink); border-radius: 2px; margin-right: 6px; vertical-align: middle; }}
-    .box-out {{ display: inline-block; width: 14px; height: 8px; border: 1.5px solid var(--ink); border-radius: 2px; margin-right: 6px; vertical-align: middle; }}
+    .bar {{ height: 12px; border-radius: 6px; background: var(--ink); }}
+    .row-accent .bar, .row-lp .bar {{ background: var(--accent); }}
+    .note {{ margin-top: 12px; font: 400 12px/1.4 var(--sans); color: var(--muted); }}
     </style></head><body>
       <div>
         <div class="eyebrow">Real-Web Browser Benchmark · Suite 1 (3 Rounds × 30 Live Pages = 90 Runs / Engine)</div>
-        <h1>Plain HTTP handles {http_share}% of live pages; Lightpanda wins lightweight JS</h1>
-        <div class="sub">3-round per-URL median latency (p50 solid, p95 tail outlined), pass rates, and peak process-tree RAM.</div>
+        <h1>{http_ok} of {total_urls} live pages did not need a headless browser</h1>
+        <div class="sub">Bars: median time on the same {http_ok} pages for every engine, without the scripted wait after load.</div>
       </div>
       <div class="card">
         <table>
@@ -385,8 +377,8 @@ def build_suite1_chart_html(summary: dict[str, Any]) -> str:
               <th class="num">Passed</th>
               <th class="num">Static · SSR · CSR</th>
               <th><div class="axis">{ticks}</div></th>
-              <th class="num">p50</th>
-              <th class="num">p95</th>
+              <th class="num">Same {http_ok}</th>
+              <th class="num">With wait</th>
               <th class="num">Peak RSS</th>
             </tr>
           </thead>
@@ -394,11 +386,7 @@ def build_suite1_chart_html(summary: dict[str, Any]) -> str:
             {"".join(rows_html)}
           </tbody>
         </table>
-        <div class="legend-bar">
-          <span><span class="box-solid"></span>Median (p50) of per-URL 3-round medians</span>
-          <span><span class="box-out"></span>Slowest 5% (p95) tail</span>
-          <span>Open-source extractor: selectolax + html-to-markdown (Rust)</span>
-        </div>
+        <div class="note">"With wait" is the median over every page the engine passed, with a scripted wait of up to 2 s that plain HTTP does not have.</div>
       </div>
       <div class="footer">
         <span>Apple M3 Pro (12 cores, 36 GB RAM, macOS) · Fresh browser per round · 15 s page timeout</span>

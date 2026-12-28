@@ -8,9 +8,25 @@ Reproducible benchmark comparing five web fetching and rendering engines on **30
 - **Blood Browser 0.1.12**: from-scratch headless browser written in Blood with a custom bytecode JS interpreter, driven over Playwright CDP.
 - **Camoufox 0.5**: Firefox-based headless browser.
 
+By [Gainflow](https://gainflow.ai). Every script and raw result is here. One of the 30 pages is our own pricing page.
+
 Full writeup and interactive charts: [gainflow.ai/blog/headless-browser-benchmark-real-web](https://gainflow.ai/blog/headless-browser-benchmark-real-web)
 
 ## Key findings (Dec 28, 2026, Apple M3 Pro, 36 GB RAM)
+
+**23 of our 30 pages did not need a headless browser.** We picked the pages, so this is not a share of the whole web.
+
+Median time on the same 23 pages for every engine, without the scripted wait after load:
+
+| Engine | Same 23 pages | Against Chrome |
+| --- | ---: | ---: |
+| **Plain HTTP (`curl_cffi`)** | **167 ms** | 5.3x faster |
+| **Lightpanda 1.0.11** | **497 ms** | 1.8x faster |
+| **Chrome Headless Shell** | 890 ms | reference |
+| **Blood Browser 0.1.12** | 936 ms | 5% slower |
+| **Camoufox 0.5** | 3.57 s | 4.0x slower |
+
+These are the numbers to compare engines with. The p50 and p95 columns below include the scripted wait of 0 to 2 s, which plain HTTP does not have, and for HTTP they cover only the 23 pages it passed.
 
 ![Suite 1: 30 live pages across 3 rounds](charts/suite1-speed-and-pass.png)
 
@@ -27,8 +43,8 @@ Every round starts a fresh browser process so memory retention from earlier roun
 | **Camoufox 0.5** | **30 / 30** | **90 / 90** | 10/10 · 12/12 · 8/8 | 1.000 | 4.02 s | 9.07 s | 2,434 MiB |
 
 Notes:
-- **Plain HTTP** handled all 10 static docs, all 12 modern SSR framework/pricing pages, and 1 of 8 CSR targets (`angular.dev/overview`) at **167 ms p50** over its 23 passing pages (compared with 914 ms for Lightpanda, 1.24 s for Chrome Headless Shell, 1.46 s for Blood Browser, and 4.02 s for Camoufox over all 30 passing pages).
-- **Blood Browser 0.1.12** rendered all 8 pure CSR SPAs (`crates.io`, Swagger UI, TodoMVC React/Vue, JS quotes, JS commerce) from scratch without Chromium or V8, passing 89/90 runs (one 15 s timeout on `blood-lang.org` in round 2). On live pages, its median latency was 18% slower than Chrome Headless Shell (1.46 s vs 1.24 s) and its single-page peak RSS was 628 MiB vs Chrome's 821 MiB (1.3x less).
+- **Plain HTTP** handled all 10 static docs, all 12 modern SSR framework/pricing pages, and 1 of 8 CSR targets (`angular.dev/overview`).
+- **Blood Browser 0.1.12** rendered all 8 pure CSR SPAs (`crates.io`, Swagger UI, TodoMVC React/Vue, JS quotes, JS commerce) from scratch without Chromium or V8, passing 89/90 runs (one 15 s timeout on `blood-lang.org` in round 2). Without the scripted wait it was 5% slower than Chrome Headless Shell on the same 23 pages (936 ms vs 890 ms). Its single-page peak RSS was 628 MiB vs Chrome's 821 MiB (1.3x less).
 - **Lightpanda 1.0.11** passed 90/90 runs with the fastest browser p50 (914 ms) and p95 (3.52 s), 1.000 p10/median recall vs Chrome, and 238 MiB peak RSS (3.4x less than Chrome, 2.6x less than Blood Browser).
 
 ---
@@ -68,6 +84,13 @@ Important finding from comparing **Suite 2A** and **Suite 2B**:
 | **Camoufox 0.5** | 4 contexts / 1 browser | **12 / 12** | 13.87 s | 0.87 | 2,864 MiB |
 
 *\*Lightpanda caveat:* opening 4 concurrent `browser.new_context()` calls on a single Playwright CDP connection fails in Lightpanda 1.0.11 (`Target.createBrowserContext: Cannot have more than one browser context at a time`), passing only 1/12 pages. Opening 4 separate `connect_over_cdp()` connections to the same `lightpanda serve` daemon passes **12/12 in 5.99 s at 278 MiB peak RSS** (2.8x less RAM than Blood Browser, 4.1x less than Chrome Headless Shell, and 1.6x faster than both).
+
+## Limits
+
+- The memory suites (2A, 2B) and the concurrency suite (3) are one run per engine on one Mac.
+- RSS counts memory shared between processes more than once, which works against multi-process browsers such as Chrome. On Linux the scripts also record PSS.
+- Python and Playwright ran as an Intel build under Rosetta. The Blood Browser, Lightpanda and Chrome Headless Shell binaries were native arm64. Camoufox was an Intel build too, so its times and memory are likely worse here than on a native build.
+- Context.dev publishes its own test on real pages: 1,900 MB for Blood Browser against 2,832 MB for Chromium, 1.5x less. With four pages open we measured 1.5x less too.
 
 ---
 

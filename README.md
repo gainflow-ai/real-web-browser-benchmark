@@ -27,7 +27,7 @@ Every round starts a fresh browser process so memory retention from earlier roun
 | **Camoufox 0.5** | **30 / 30** | **90 / 90** | 10/10 · 12/12 · 8/8 | 1.000 | 4.02 s | 9.07 s | 2,434 MiB |
 
 Notes:
-- **Plain HTTP** handled all 10 static docs, all 12 modern SSR framework/pricing pages, and 1 of 8 CSR targets (`angular.dev/overview`) at **167 ms p50** (7.4x faster than Chrome Headless Shell, 8.7x faster than Blood Browser).
+- **Plain HTTP** handled all 10 static docs, all 12 modern SSR framework/pricing pages, and 1 of 8 CSR targets (`angular.dev/overview`) at **167 ms p50** over its 23 passing pages (compared with 914 ms for Lightpanda, 1.24 s for Chrome Headless Shell, 1.46 s for Blood Browser, and 4.02 s for Camoufox over all 30 passing pages).
 - **Blood Browser 0.1.12** rendered all 8 pure CSR SPAs (`crates.io`, Swagger UI, TodoMVC React/Vue, JS quotes, JS commerce) from scratch without Chromium or V8, passing 89/90 runs (one 15 s timeout on `blood-lang.org` in round 2). On live pages, its median latency was 18% slower than Chrome Headless Shell (1.46 s vs 1.24 s) and its single-page peak RSS was 628 MiB vs Chrome's 821 MiB (1.3x less).
 - **Lightpanda 1.0.11** passed 90/90 runs with the fastest browser p50 (914 ms) and p95 (3.52 s), 1.000 p10/median recall vs Chrome, and 238 MiB peak RSS (3.4x less than Chrome, 2.6x less than Blood Browser).
 

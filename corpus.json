@@ -1,0 +1,182 @@
+[
+  {
+    "id": "python-asyncio",
+    "category": "static_docs",
+    "url": "https://docs.python.org/3/library/asyncio.html",
+    "must_contain": ["asyncio", "event loop"]
+  },
+  {
+    "id": "mdn-fetch",
+    "category": "static_docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API",
+    "must_contain": ["fetch api", "response"]
+  },
+  {
+    "id": "go-effective",
+    "category": "static_docs",
+    "url": "https://go.dev/doc/effective_go",
+    "must_contain": ["effective go", "goroutines"]
+  },
+  {
+    "id": "wiki-scraping",
+    "category": "static_docs",
+    "url": "https://en.wikipedia.org/wiki/Web_scraping",
+    "must_contain": ["web scraping", "html"]
+  },
+  {
+    "id": "hacker-news",
+    "category": "static_docs",
+    "url": "https://news.ycombinator.com/",
+    "must_contain": ["hacker news", "points"]
+  },
+  {
+    "id": "books-toscrape",
+    "category": "static_docs",
+    "url": "https://books.toscrape.com/",
+    "must_contain": ["a light in the attic", "51.77"]
+  },
+  {
+    "id": "pypi-httpx",
+    "category": "static_docs",
+    "url": "https://pypi.org/project/httpx/",
+    "must_contain": ["httpx", "pip install"]
+  },
+  {
+    "id": "pkggodev-http",
+    "category": "static_docs",
+    "url": "https://pkg.go.dev/net/http",
+    "must_contain": ["package http", "listenandserve"]
+  },
+  {
+    "id": "fastapi-home",
+    "category": "static_docs",
+    "url": "https://fastapi.tiangolo.com/",
+    "must_contain": ["fastapi", "python"]
+  },
+  {
+    "id": "httpbin-html",
+    "category": "static_docs",
+    "url": "https://httpbin.org/html",
+    "must_contain": ["herman melville", "moby-dick"]
+  },
+  {
+    "id": "nextjs-docs",
+    "category": "modern_web",
+    "url": "https://nextjs.org/docs",
+    "must_contain": ["next.js", "app router"]
+  },
+  {
+    "id": "react-learn",
+    "category": "modern_web",
+    "url": "https://react.dev/learn",
+    "must_contain": ["react", "components"]
+  },
+  {
+    "id": "vue-guide",
+    "category": "modern_web",
+    "url": "https://vuejs.org/guide/introduction.html",
+    "must_contain": ["vue", "progressive"]
+  },
+  {
+    "id": "svelte-docs",
+    "category": "modern_web",
+    "url": "https://svelte.dev/docs/svelte/overview",
+    "must_contain": ["svelte", "components"]
+  },
+  {
+    "id": "astro-docs",
+    "category": "modern_web",
+    "url": "https://docs.astro.build/en/getting-started/",
+    "must_contain": ["astro", "install astro"]
+  },
+  {
+    "id": "tailwind-docs",
+    "category": "modern_web",
+    "url": "https://tailwindcss.com/docs/installation/using-vite",
+    "must_contain": ["tailwind", "vite"]
+  },
+  {
+    "id": "playwright-docs",
+    "category": "modern_web",
+    "url": "https://playwright.dev/docs/intro",
+    "must_contain": ["playwright", "npm init"]
+  },
+  {
+    "id": "vite-guide",
+    "category": "modern_web",
+    "url": "https://vite.dev/guide/",
+    "must_contain": ["vite", "build"]
+  },
+  {
+    "id": "stripe-pricing",
+    "category": "modern_web",
+    "url": "https://stripe.com/pricing",
+    "must_contain": ["2.9%", "30"]
+  },
+  {
+    "id": "supabase-pricing",
+    "category": "modern_web",
+    "url": "https://supabase.com/pricing",
+    "must_contain": ["pro", "$25"]
+  },
+  {
+    "id": "gainflow-pricing",
+    "category": "modern_web",
+    "url": "https://gainflow.ai/pricing",
+    "must_contain": ["$19", "15,000"]
+  },
+  {
+    "id": "blood-lang-home",
+    "category": "modern_web",
+    "url": "https://blood-lang.org/",
+    "must_contain": ["blood", "pre-alpha"]
+  },
+  {
+    "id": "crates-tokio",
+    "category": "csr_spa",
+    "url": "https://crates.io/crates/tokio",
+    "must_contain": ["tokio", "event-driven"]
+  },
+  {
+    "id": "swagger-petstore",
+    "category": "csr_spa",
+    "url": "https://petstore.swagger.io/",
+    "must_contain": ["swagger petstore", "/pet"]
+  },
+  {
+    "id": "quotes-js",
+    "category": "csr_spa",
+    "url": "https://quotes.toscrape.com/js/",
+    "must_contain": ["albert einstein", "world as we have created"]
+  },
+  {
+    "id": "quotes-js-delayed",
+    "category": "csr_spa",
+    "url": "https://quotes.toscrape.com/js-delayed/",
+    "must_contain": ["albert einstein", "world as we have created"]
+  },
+  {
+    "id": "scrapingcourse-js",
+    "category": "csr_spa",
+    "url": "https://www.scrapingcourse.com/javascript-rendering",
+    "must_contain": ["chaz kangeroo hoodie", "52"]
+  },
+  {
+    "id": "todomvc-react",
+    "category": "csr_spa",
+    "url": "https://todomvc.com/examples/react/dist/",
+    "must_contain": ["todos", "what needs to be done"]
+  },
+  {
+    "id": "todomvc-vue",
+    "category": "csr_spa",
+    "url": "https://todomvc.com/examples/vue/dist/",
+    "must_contain": ["todos", "what needs to be done"]
+  },
+  {
+    "id": "angular-overview",
+    "category": "csr_spa",
+    "url": "https://angular.dev/overview",
+    "must_contain": ["angular", "components"]
+  }
+]

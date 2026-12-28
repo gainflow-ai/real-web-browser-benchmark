@@ -1,0 +1,12 @@
+{
+  "engine": "camoufox",
+  "concurrency_setup": "4 contexts / 1 browser",
+  "pages": 12,
+  "assertions_ok": 12,
+  "errors": 0,
+  "sample_error": null,
+  "wall_seconds": 12.242,
+  "pages_per_sec": 0.98,
+  "peak_rss_mib": 2422.6,
+  "peak_pss_mib": 1635.0
+}

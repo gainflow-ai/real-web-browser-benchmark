@@ -1,4 +1,4 @@
-"""Render 3 publication-grade 2x Retina PNG charts from results/summary.json."""
+"""Render 3 PNG charts from summary.json in results/ (or $BENCH_OUT_DIR)."""
 
 from __future__ import annotations
 
@@ -13,10 +13,34 @@ from typing import Any
 
 from playwright.async_api import async_playwright
 
+from host import OUT_DIR as RES
+
 ROOT = pathlib.Path(__file__).resolve().parent
-RES = ROOT / "results"
 CHARTS = ROOT / "charts"
 FONT_DIR = pathlib.Path(os.environ.get("CHART_FONT_DIR", ""))
+
+
+def mem(d: dict[str, Any], stat: str = "peak") -> float:
+    """PSS in MiB where the run recorded it (Linux), RSS otherwise."""
+    return float(d.get(f"{stat}_pss_mib") or d.get(f"{stat}_rss_mib") or 0)
+
+
+def step_mem(sample: dict[str, Any]) -> float:
+    return float(sample.get("pss_mib") or sample["rss_mib"])
+
+
+def mem_name(summary: dict[str, Any]) -> str:
+    chrome = summary["suite1"]["chrome_headless_shell"]
+    return "PSS" if chrome.get("peak_pss_mib") else "RSS"
+
+
+def host_name(summary: dict[str, Any]) -> str:
+    host = summary["host"]
+    if not host.get("cpu"):
+        return host["platform"]
+    cpu = host["cpu"].replace("(R)", "")
+    system = "Linux" if host["platform"].startswith("Linux") else "macOS"
+    return f"{cpu}, {host['cpu_count']} cores, {round(host['ram_gib'])} GB RAM, {system}"
 
 
 def find_chrome_headless_shell() -> str | None:
@@ -131,12 +155,12 @@ def build_ram_chart_html(summary: dict[str, Any]) -> str:
         ("lightpanda", "Lightpanda 1.0.11", "#1f2bff", "", 2.8),
     ]
 
-    max_y_val = 500.0
+    max_y_val = 400.0
     for suite in (s2a, s2b):
         for ek, _, _, _, _ in engines:
             d = suite.get(ek)
             if d:
-                max_y_val = max(max_y_val, float(d.get("peak_rss_mib") or 0))
+                max_y_val = max(max_y_val, mem(d))
     y_max = int(math.ceil(max_y_val / 100.0) * 100)
     y_ticks = [int(y_max * i / 4) for i in range(5)]
 
@@ -175,9 +199,9 @@ def build_ram_chart_html(summary: dict[str, Any]) -> str:
             d = suite.get(ek)
             if not d:
                 continue
-            pts = [(0, float(d.get("baseline_rss_mib") or 0))]
+            pts = [(0, mem(d, "baseline"))]
             for s in d.get("rss_series", []):
-                pts.append((int(s["step"]), float(s["rss_mib"])))
+                pts.append((int(s["step"]), step_mem(s)))
             d_attr = " ".join(
                 f"{'M' if i == 0 else 'L'} {sx(st):.1f} {sy(val):.1f}"
                 for i, (st, val) in enumerate(pts)
@@ -189,7 +213,7 @@ def build_ram_chart_html(summary: dict[str, Any]) -> str:
             )
             for s in d.get("rss_series", []):
                 if not s.get("ok"):
-                    cx, cy = sx(int(s["step"])), sy(float(s["rss_mib"]))
+                    cx, cy = sx(int(s["step"])), sy(step_mem(s))
                     markers.append(
                         f'<g transform="translate({cx:.1f},{cy:.1f})">'
                         f'<line x1="-4" y1="-4" x2="4" y2="4" stroke="{color}" stroke-width="2" />'
@@ -236,9 +260,9 @@ def build_ram_chart_html(summary: dict[str, Any]) -> str:
 
     cam_note = ""
     if cam_a or cam_b:
-        a_str = f"{round(cam_a.get('baseline_rss_mib', 0))} to {round(cam_a.get('rss_step_30') or 0)} MiB ({cam_a.get('steps_completed', 0)}/30)" if cam_a else "n/a"
-        b_str = f"{round(cam_b.get('baseline_rss_mib', 0))} to {round(cam_b.get('rss_step_30') or 0)} MiB ({cam_b.get('steps_completed', 0)}/30)" if cam_b else "n/a"
-        cam_note = f"Camoufox 0.5 (off y-axis scale): persistent tab {a_str}; fresh context {b_str}."
+        a_str = f"{round(mem(cam_a, 'baseline'))} to {round(step_mem(cam_a['rss_series'][-1]))} MiB ({cam_a.get('steps_completed', 0)}/30)" if cam_a else "n/a"
+        b_str = f"{round(mem(cam_b, 'baseline'))} to {round(step_mem(cam_b['rss_series'][-1]))} MiB ({cam_b.get('steps_completed', 0)}/30)" if cam_b else "n/a"
+        cam_note = f"Camoufox 0.5.11 (off y-axis scale): persistent tab {a_str}; fresh context {b_str}."
 
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
     {font_face_css()}
@@ -259,7 +283,7 @@ def build_ram_chart_html(summary: dict[str, Any]) -> str:
       <div>
         <div class="eyebrow">Real-Web Browser Benchmark · Memory Retention (Suites 2A & 2B)</div>
         <h1>Process-tree RAM over 30 live page navigations</h1>
-        <div class="sub">Total RSS (MiB) of the browser and all child processes on 6 public pages cycled 5 times (Apple M3 Pro, Dec 28, 2026).</div>
+        <div class="sub">{mem_name(summary)} (MiB) of the browser and all its processes, 6 public pages cycled 5 times ({host_name(summary)}).</div>
       </div>
       <div class="card">
         <div class="legend">
@@ -269,8 +293,8 @@ def build_ram_chart_html(summary: dict[str, Any]) -> str:
           <span class="x-note">× = 15 s timeout / failed check</span>
         </div>
         <div class="panels">
-          {render_panel(s2a, "Suite 2A: One persistent tab (RSS, MiB)", "30 sequential page.goto() in 1 open tab")}
-          {render_panel(s2b, "Suite 2B: Fresh context per page (RSS, MiB)", "close() after every navigation (fresh CDP for Lightpanda)")}
+          {render_panel(s2a, f"Suite 2A: One persistent tab ({mem_name(summary)}, MiB)", "30 sequential page.goto() in 1 open tab")}
+          {render_panel(s2b, f"Suite 2B: Fresh context per page ({mem_name(summary)}, MiB)", "close() after every navigation (fresh CDP for Lightpanda)")}
         </div>
       </div>
       <div class="footer">
@@ -287,10 +311,11 @@ def build_suite1_chart_html(summary: dict[str, Any]) -> str:
         ("lightpanda", "Lightpanda 1.0.11", "Zig + V8 over CDP", True),
         ("chrome_headless_shell", "Chrome Headless Shell", "Chromium reference baseline", False),
         ("blood_browser", "Blood Browser 0.1.12", "Blood + custom JS interpreter", False),
-        ("camoufox", "Camoufox 0.5", "Firefox-based headless browser", False),
+        ("camoufox", "Camoufox 0.5.11", "Firefox-based headless browser", False),
     ]
+    order.sort(key=lambda row: float(s1.get(row[0], {}).get("http_pages_net_p50_ms") or math.inf))
     max_ms = max(float(s1[k]["http_pages_net_p50_ms"] or 1000) for k, *_ in order if k in s1)
-    axis_max = int(math.ceil(max_ms / 1000.0) * 1000)
+    axis_max = int(math.ceil(max_ms / 200.0) * 200)
 
     rows_html = []
     for key, name, tag, accent in order:
@@ -305,7 +330,7 @@ def build_suite1_chart_html(summary: dict[str, Any]) -> str:
         bar_cls = "accent" if key == "http_curl_cffi" else ("lp" if key == "lightpanda" else ("blood" if key == "blood_browser" else "ink"))
         p50_s = f"{p50:,.0f} ms" if p50 < 1000 else f"{p50 / 1000:.2f} s"
         same_s = f"{same:,.0f} ms" if same < 1000 else f"{same / 1000:.2f} s"
-        rss_s = f"{round(float(d['peak_rss_mib'] or 0)):,} MiB"
+        rss_s = f"{round(mem(d)):,} MiB"
         runs_s = f"{d['runs_passed']}/{d['total_runs']}"
         urls_s = f"{d['urls_passed_majority']}/30"
         rows_html.append(f"""
@@ -328,8 +353,8 @@ def build_suite1_chart_html(summary: dict[str, Any]) -> str:
         """)
 
     ticks = "".join(
-        f'<span style="left:{(t / axis_max) * 100:.1f}%">{int(t / 1000)} s</span>'
-        for t in range(0, axis_max + 1, 1000)
+        f'<span style="left:{(t / axis_max) * 100:.1f}%">{t} ms</span>'
+        for t in range(0, axis_max + 1, 200)
     )
 
     http_ok = s1["http_curl_cffi"]["urls_passed_majority"]
@@ -379,7 +404,7 @@ def build_suite1_chart_html(summary: dict[str, Any]) -> str:
               <th><div class="axis">{ticks}</div></th>
               <th class="num">Same {http_ok}</th>
               <th class="num">With wait</th>
-              <th class="num">Peak RSS</th>
+              <th class="num">Peak {mem_name(summary)}</th>
             </tr>
           </thead>
           <tbody>
@@ -389,7 +414,7 @@ def build_suite1_chart_html(summary: dict[str, Any]) -> str:
         <div class="note">"With wait" is the median over every page the engine passed, with a scripted wait of up to 2 s that plain HTTP does not have.</div>
       </div>
       <div class="footer">
-        <span>Apple M3 Pro (12 cores, 36 GB RAM, macOS) · Fresh browser per round · 15 s page timeout</span>
+        <span>{host_name(summary)} · Fresh browser per round · 15 s page timeout</span>
         <span><b>gainflow.ai/blog/headless-browser-benchmark-real-web</b></span>
       </div>
     </body></html>"""
@@ -402,10 +427,10 @@ def build_suite3_chart_html(summary: dict[str, Any]) -> str:
         ("lightpanda_4conn", "Lightpanda 1.0.11", "4 CDP connections / 1 server*", "accent"),
         ("chrome_headless_shell", "Chrome Headless Shell", "4 contexts / 1 browser", "ink"),
         ("blood_browser", "Blood Browser 0.1.12", "4 contexts / 1 CDP", "danger"),
-        ("camoufox", "Camoufox 0.5", "4 contexts / 1 browser", "ink"),
+        ("camoufox", "Camoufox 0.5.11", "4 contexts / 1 browser", "ink"),
     ]
     max_pps = max(float(s3[k]["pages_per_sec"]) for k, *_ in order if k in s3)
-    max_rss = max(float(s3[k]["peak_rss_mib"]) for k, *_ in order if k in s3)
+    max_rss = max(mem(s3[k]) for k, *_ in order if k in s3)
 
     rows = []
     for key, name, note, tone in order:
@@ -413,7 +438,7 @@ def build_suite3_chart_html(summary: dict[str, Any]) -> str:
         if not d:
             continue
         pps = float(d["pages_per_sec"])
-        rss = float(d["peak_rss_mib"])
+        rss = mem(d)
         wall = float(d["wall_seconds"])
         ok = d["assertions_ok"]
         tot = d["pages"]
@@ -442,9 +467,9 @@ def build_suite3_chart_html(summary: dict[str, Any]) -> str:
             "(single context limit per CDP connection); 4 separate CDP connections passed 12/12."
         )
 
-    lp_rss = float(s3.get("lightpanda_4conn", {}).get("peak_rss_mib") or 1)
-    blood_rss = float(s3.get("blood_browser", {}).get("peak_rss_mib") or 1)
-    ratio_s = f"{blood_rss / lp_rss:.1f}×" if lp_rss > 0 else ""
+    lp_mem = mem(s3["lightpanda_4conn"])
+    chrome_mem = mem(s3["chrome_headless_shell"])
+    ratio_s = f"{chrome_mem / lp_mem:.1f}x"
 
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
     {font_face_css()}
@@ -472,14 +497,14 @@ def build_suite3_chart_html(summary: dict[str, Any]) -> str:
     </style></head><body>
       <div>
         <div class="eyebrow">Real-Web Browser Benchmark · Suite 3 (4× Concurrency on 12 Mixed Live Pages)</div>
-        <h1>Under 4× load, Lightpanda uses {ratio_s} less RAM than Blood Browser</h1>
-        <div class="sub">4 static docs + 4 modern SSR + 4 pure CSR SPAs fetched concurrently; true process-tree peak RSS sampled every 150 ms.</div>
+        <h1>At 4 pages, Lightpanda needed {ratio_s} less memory than Chrome</h1>
+        <div class="sub">4 static docs + 4 modern SSR + 4 pure CSR SPAs fetched concurrently; peak {mem_name(summary)} of all browser processes, sampled every 150 ms.</div>
       </div>
       <div class="card">
         <div class="s3-head">
           <div>Engine & setup</div>
           <div>Throughput (higher is better)</div>
-          <div>Peak process-tree RAM (lower is better)</div>
+          <div>Peak {mem_name(summary)} (lower is better)</div>
         </div>
         {"".join(rows)}
       </div>

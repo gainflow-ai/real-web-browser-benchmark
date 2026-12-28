@@ -1,0 +1,12 @@
+{
+  "engine": "blood_browser",
+  "concurrency_setup": "4 contexts / 1 browser",
+  "pages": 12,
+  "assertions_ok": 12,
+  "errors": 0,
+  "sample_error": null,
+  "wall_seconds": 7.597,
+  "pages_per_sec": 1.58,
+  "peak_rss_mib": 710.4,
+  "peak_pss_mib": 611.0
+}

@@ -1,0 +1,10 @@
+{
+  "engine": "http_curl_cffi",
+  "concurrency_setup": "4 async HTTP requests",
+  "pages": 12,
+  "assertions_ok": 8,
+  "errors": 0,
+  "wall_seconds": 0.514,
+  "pages_per_sec": 23.35,
+  "peak_rss_mib": 74.6
+}

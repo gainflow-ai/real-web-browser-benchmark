@@ -1,0 +1,12 @@
+{
+  "engine": "lightpanda",
+  "concurrency_setup": "4 contexts / 1 browser",
+  "pages": 12,
+  "assertions_ok": 1,
+  "errors": 11,
+  "sample_error": "Error: Browser.new_context: Protocol error (Target.createBrowserContext): Cannot have more than one browser context at a time",
+  "wall_seconds": 0.113,
+  "pages_per_sec": 106.19,
+  "peak_rss_mib": 21.2,
+  "peak_pss_mib": 18.7
+}

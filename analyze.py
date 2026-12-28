@@ -1,4 +1,4 @@
-"""Analyze Suites 1 (multi-round), 2A, 2B, and 3 and emit results/summary.json."""
+"""Analyze Suites 1, 2A, 2B and 3 and write summary.json to results/ (or $BENCH_OUT_DIR)."""
 
 from __future__ import annotations
 
@@ -82,8 +82,11 @@ def load_runs(stem: str) -> list[dict[str, Any]]:
 
 
 def middle_run(runs: list[dict[str, Any]]) -> dict[str, Any]:
-    """The run with the median peak RSS, shown in charts; all runs are listed too."""
-    return sorted(runs, key=lambda r: r["peak_rss_mib"])[(len(runs) - 1) // 2]
+    """The run with the median peak memory (PSS where recorded), shown in charts.
+    All runs are listed too."""
+    return sorted(runs, key=lambda r: r.get("peak_pss_mib") or r["peak_rss_mib"])[
+        (len(runs) - 1) // 2
+    ]
 
 
 def memory_suite(stem: str) -> dict[str, Any] | None:
@@ -94,6 +97,7 @@ def memory_suite(stem: str) -> dict[str, Any] | None:
     return {
         "mode": d["mode"],
         "baseline_rss_mib": d["baseline_rss_mib"],
+        "baseline_pss_mib": d.get("baseline_pss_mib"),
         "steps_completed": d["steps_completed"],
         "steps_attempted": d["steps_attempted"],
         "rss_step_1": d["rss_step_1"],

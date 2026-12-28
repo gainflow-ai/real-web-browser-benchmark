@@ -1,0 +1,12 @@
+{
+  "engine": "chrome_headless_shell",
+  "concurrency_setup": "4 contexts / 1 browser",
+  "pages": 12,
+  "assertions_ok": 12,
+  "errors": 0,
+  "sample_error": null,
+  "wall_seconds": 7.932,
+  "pages_per_sec": 1.51,
+  "peak_rss_mib": 1242.3,
+  "peak_pss_mib": 591.0
+}

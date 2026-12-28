@@ -1,0 +1,316 @@
+{
+  "engine": "blood_browser",
+  "mode": "fresh_context",
+  "run": 1,
+  "baseline_rss_mib": 24.2,
+  "baseline_pss_mib": 14.9,
+  "steps_completed": 26,
+  "steps_attempted": 30,
+  "rss_step_1": 25.2,
+  "rss_step_15": 26.8,
+  "rss_step_30": 115.6,
+  "peak_rss_mib": 183.2,
+  "peak_pss_mib": 128.6,
+  "samples": [
+    {
+      "step": 1,
+      "id": "books-toscrape",
+      "ok": true,
+      "html_len": 51004,
+      "ms": 1267.0,
+      "rss_mib": 25.2,
+      "pss_mib": 15.6,
+      "error": null
+    },
+    {
+      "step": 2,
+      "id": "quotes-js",
+      "ok": true,
+      "html_len": 8940,
+      "ms": 988.8,
+      "rss_mib": 64.7,
+      "pss_mib": 42.4,
+      "error": null
+    },
+    {
+      "step": 3,
+      "id": "gainflow-pricing",
+      "ok": true,
+      "html_len": 154512,
+      "ms": 676.0,
+      "rss_mib": 26.2,
+      "pss_mib": 16.3,
+      "error": null
+    },
+    {
+      "step": 4,
+      "id": "react-learn",
+      "ok": true,
+      "html_len": 252515,
+      "ms": 681.6,
+      "rss_mib": 183.2,
+      "pss_mib": 128.6,
+      "error": null
+    },
+    {
+      "step": 5,
+      "id": "todomvc-react",
+      "ok": true,
+      "html_len": 3289,
+      "ms": 508.2,
+      "rss_mib": 26.6,
+      "pss_mib": 16.7,
+      "error": null
+    },
+    {
+      "step": 6,
+      "id": "blood-lang-home",
+      "ok": false,
+      "html_len": 0,
+      "ms": 15009.4,
+      "rss_mib": 119.8,
+      "pss_mib": 96.6,
+      "error": "TimeoutError: Page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://blood-lang.org/\", waiting until \"load\"\n"
+    },
+    {
+      "step": 7,
+      "id": "books-toscrape",
+      "ok": true,
+      "html_len": 51004,
+      "ms": 1320.9,
+      "rss_mib": 26.6,
+      "pss_mib": 16.8,
+      "error": null
+    },
+    {
+      "step": 8,
+      "id": "quotes-js",
+      "ok": true,
+      "html_len": 8940,
+      "ms": 961.5,
+      "rss_mib": 65.9,
+      "pss_mib": 42.9,
+      "error": null
+    },
+    {
+      "step": 9,
+      "id": "gainflow-pricing",
+      "ok": true,
+      "html_len": 154512,
+      "ms": 630.9,
+      "rss_mib": 26.6,
+      "pss_mib": 16.8,
+      "error": null
+    },
+    {
+      "step": 10,
+      "id": "react-learn",
+      "ok": true,
+      "html_len": 254477,
+      "ms": 805.3,
+      "rss_mib": 26.8,
+      "pss_mib": 16.9,
+      "error": null
+    },
+    {
+      "step": 11,
+      "id": "todomvc-react",
+      "ok": true,
+      "html_len": 3289,
+      "ms": 402.8,
+      "rss_mib": 26.8,
+      "pss_mib": 16.9,
+      "error": null
+    },
+    {
+      "step": 12,
+      "id": "blood-lang-home",
+      "ok": false,
+      "html_len": 0,
+      "ms": 15008.6,
+      "rss_mib": 121.1,
+      "pss_mib": 97.7,
+      "error": "TimeoutError: Page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://blood-lang.org/\", waiting until \"load\"\n"
+    },
+    {
+      "step": 13,
+      "id": "books-toscrape",
+      "ok": true,
+      "html_len": 51004,
+      "ms": 1368.5,
+      "rss_mib": 26.8,
+      "pss_mib": 16.9,
+      "error": null
+    },
+    {
+      "step": 14,
+      "id": "quotes-js",
+      "ok": true,
+      "html_len": 8940,
+      "ms": 1003.7,
+      "rss_mib": 65.9,
+      "pss_mib": 42.7,
+      "error": null
+    },
+    {
+      "step": 15,
+      "id": "gainflow-pricing",
+      "ok": true,
+      "html_len": 154512,
+      "ms": 624.4,
+      "rss_mib": 26.8,
+      "pss_mib": 16.9,
+      "error": null
+    },
+    {
+      "step": 16,
+      "id": "react-learn",
+      "ok": true,
+      "html_len": 254477,
+      "ms": 853.5,
+      "rss_mib": 26.8,
+      "pss_mib": 16.9,
+      "error": null
+    },
+    {
+      "step": 17,
+      "id": "todomvc-react",
+      "ok": true,
+      "html_len": 3289,
+      "ms": 474.8,
+      "rss_mib": 26.8,
+      "pss_mib": 16.9,
+      "error": null
+    },
+    {
+      "step": 18,
+      "id": "blood-lang-home",
+      "ok": false,
+      "html_len": 0,
+      "ms": 15008.9,
+      "rss_mib": 120.9,
+      "pss_mib": 97.6,
+      "error": "TimeoutError: Page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://blood-lang.org/\", waiting until \"load\"\n"
+    },
+    {
+      "step": 19,
+      "id": "books-toscrape",
+      "ok": true,
+      "html_len": 51004,
+      "ms": 1368.1,
+      "rss_mib": 26.8,
+      "pss_mib": 16.9,
+      "error": null
+    },
+    {
+      "step": 20,
+      "id": "quotes-js",
+      "ok": true,
+      "html_len": 8940,
+      "ms": 927.9,
+      "rss_mib": 66.3,
+      "pss_mib": 43.2,
+      "error": null
+    },
+    {
+      "step": 21,
+      "id": "gainflow-pricing",
+      "ok": true,
+      "html_len": 154512,
+      "ms": 639.1,
+      "rss_mib": 26.8,
+      "pss_mib": 16.9,
+      "error": null
+    },
+    {
+      "step": 22,
+      "id": "react-learn",
+      "ok": true,
+      "html_len": 254477,
+      "ms": 830.2,
+      "rss_mib": 142.4,
+      "pss_mib": 121.1,
+      "error": null
+    },
+    {
+      "step": 23,
+      "id": "todomvc-react",
+      "ok": true,
+      "html_len": 3289,
+      "ms": 400.7,
+      "rss_mib": 26.8,
+      "pss_mib": 16.9,
+      "error": null
+    },
+    {
+      "step": 24,
+      "id": "blood-lang-home",
+      "ok": false,
+      "html_len": 0,
+      "ms": 15009.7,
+      "rss_mib": 120.1,
+      "pss_mib": 97.0,
+      "error": "TimeoutError: Page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://blood-lang.org/\", waiting until \"load\"\n"
+    },
+    {
+      "step": 25,
+      "id": "books-toscrape",
+      "ok": true,
+      "html_len": 51004,
+      "ms": 1467.1,
+      "rss_mib": 26.8,
+      "pss_mib": 16.9,
+      "error": null
+    },
+    {
+      "step": 26,
+      "id": "quotes-js",
+      "ok": true,
+      "html_len": 8940,
+      "ms": 886.3,
+      "rss_mib": 66.0,
+      "pss_mib": 42.8,
+      "error": null
+    },
+    {
+      "step": 27,
+      "id": "gainflow-pricing",
+      "ok": true,
+      "html_len": 154512,
+      "ms": 627.4,
+      "rss_mib": 26.8,
+      "pss_mib": 16.9,
+      "error": null
+    },
+    {
+      "step": 28,
+      "id": "react-learn",
+      "ok": true,
+      "html_len": 254477,
+      "ms": 620.5,
+      "rss_mib": 141.0,
+      "pss_mib": 16.9,
+      "error": null
+    },
+    {
+      "step": 29,
+      "id": "todomvc-react",
+      "ok": true,
+      "html_len": 3289,
+      "ms": 392.2,
+      "rss_mib": 26.8,
+      "pss_mib": 16.9,
+      "error": null
+    },
+    {
+      "step": 30,
+      "id": "blood-lang-home",
+      "ok": true,
+      "html_len": 183832,
+      "ms": 3980.3,
+      "rss_mib": 115.6,
+      "pss_mib": 92.5,
+      "error": null
+    }
+  ]
+}

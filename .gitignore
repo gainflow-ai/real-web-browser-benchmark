@@ -4,3 +4,4 @@ __pycache__/
 bins/
 raw_md/
 .DS_Store
+results/

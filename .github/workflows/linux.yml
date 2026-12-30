@@ -12,6 +12,10 @@ on:
         required: false
         type: boolean
         default: true
+      suites:
+        description: "Comma-separated suites (default: 1,2a,2b,3)"
+        required: false
+        default: "1,2a,2b,3"
 
 permissions:
   contents: write
@@ -43,29 +47,33 @@ jobs:
         run: python run_http.py --rounds 3
       - name: Core browsers (Chrome, Lightpanda, Blood Browser)
         run: |
+          SUITES="${{ inputs.suites || '1,2a,2b,3' }}"
           for e in chrome_headless_shell lightpanda blood_browser; do
             case " ${{ inputs.engines }} " in
-              *" $e "*) python run_browsers.py --rounds 3 "$e" ;;
+              *" $e "*) python run_browsers.py --rounds 3 --suites "$SUITES" "$e" ;;
             esac
           done
       - name: Rust browsers (Moli, Obscura)
         run: |
+          SUITES="${{ inputs.suites || '1,2a,2b,3' }}"
           for e in moli obscura; do
             case " ${{ inputs.engines }} " in
-              *" $e "*) python run_browsers.py --rounds 3 "$e" ;;
+              *" $e "*) python run_browsers.py --rounds 3 --suites "$SUITES" "$e" ;;
             esac
           done
       - name: Cloudflare Kitesurf (Docker)
         continue-on-error: true
         run: |
+          SUITES="${{ inputs.suites || '1,2a,2b,3' }}"
           case " ${{ inputs.engines }} " in
-            *" kitesurf "*) python run_browsers.py --rounds 3 kitesurf ;;
+            *" kitesurf "*) python run_browsers.py --rounds 3 --suites "$SUITES" kitesurf ;;
           esac
       - name: Camoufox
         continue-on-error: true
         run: |
+          SUITES="${{ inputs.suites || '1,2a,2b,3' }}"
           case " ${{ inputs.engines }} " in
-            *" camoufox "*) python run_browsers.py --rounds 3 camoufox ;;
+            *" camoufox "*) python run_browsers.py --rounds 3 --suites "$SUITES" camoufox ;;
           esac
       - name: Analyze
         run: python analyze.py

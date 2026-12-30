@@ -1,0 +1,12 @@
+{
+  "engine": "kitesurf",
+  "concurrency_setup": "4 pages / 1 default context",
+  "pages": 12,
+  "assertions_ok": 11,
+  "errors": 0,
+  "sample_error": null,
+  "wall_seconds": 16.251,
+  "pages_per_sec": 0.74,
+  "peak_rss_mib": 801.7,
+  "peak_pss_mib": 801.7
+}

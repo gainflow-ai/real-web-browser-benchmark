@@ -358,6 +358,8 @@ async def render_page(
     page = None
     try:
         if shared_ctx:
+            if not browser.contexts:
+                raise RuntimeError("TargetClosedError: browser disconnected (no default context)")
             ctx = browser.contexts[0]
             page = await ctx.new_page()
             try:
@@ -457,17 +459,25 @@ async def run_suite1(engine_name: str, rounds: int) -> list[dict[str, Any]]:
         try:
             for item in CORPUS:
                 row, md = await render_page(handle, item, round_num=r_idx)
-                if row["error"] and (
-                    "TargetClosedError" in row["error"]
-                    or "closed" in row["error"].lower()
-                    or "disconnected" in row["error"].lower()
-                    or "ECONNREFUSED" in row["error"]
-                ):
+                is_disconnect = bool(
+                    row["error"]
+                    and (
+                        "TargetClosedError" in row["error"]
+                        or "closed" in row["error"].lower()
+                        or "disconnected" in row["error"].lower()
+                        or "ECONNREFUSED" in row["error"]
+                        or "IndexError" in row["error"]
+                    )
+                )
+                if is_disconnect:
                     restarts += 1
-                    row["server_crash_restart"] = True
+                    was_pre_dead = row["elapsed_ms"] < 100.0
                     await handle.stop()
                     await asyncio.sleep(0.5)
                     await handle.start()
+                    if was_pre_dead:
+                        row, md = await render_page(handle, item, round_num=r_idx)
+                    row["server_crash_restart"] = True
                 rows.append(row)
                 raw_md_records.append(
                     {

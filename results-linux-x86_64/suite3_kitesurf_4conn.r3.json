@@ -1,0 +1,12 @@
+{
+  "engine": "kitesurf_4conn",
+  "concurrency_setup": "4 CDP connections / 1 server",
+  "pages": 12,
+  "assertions_ok": 11,
+  "errors": 0,
+  "sample_error": null,
+  "wall_seconds": 16.792,
+  "pages_per_sec": 0.71,
+  "peak_rss_mib": 876.2,
+  "peak_pss_mib": 876.2
+}

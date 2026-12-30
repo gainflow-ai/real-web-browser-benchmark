@@ -5,8 +5,8 @@
   "assertions_ok": 12,
   "errors": 0,
   "sample_error": null,
-  "wall_seconds": 8.059,
-  "pages_per_sec": 1.49,
-  "peak_rss_mib": 1332.7,
-  "peak_pss_mib": 700.8
+  "wall_seconds": 8.39,
+  "pages_per_sec": 1.43,
+  "peak_rss_mib": 1349.2,
+  "peak_pss_mib": 688.7
 }

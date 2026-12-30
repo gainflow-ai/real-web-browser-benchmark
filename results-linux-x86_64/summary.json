@@ -3,7 +3,7 @@
   "host": {
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
     "machine": "x86_64",
-    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
     "cpu_count": 4,
     "ram_gib": 15.6,
     "rosetta_python": false,
@@ -16,7 +16,7 @@
       "html-to-markdown": "3.24.0"
     },
     "rounds": 3,
-    "run_utc": "2026-12-30T11:25:13Z"
+    "run_utc": "2026-12-30T12:31:44Z"
   },
   "extractor": {
     "parser": "selectolax 1.0.2 (Lexbor)",
@@ -113,15 +113,15 @@
           "total": 8
         }
       },
-      "p50_ms_all_runs": 144.2,
-      "p95_ms_all_runs": 265.0,
-      "p50_ms_url_medians": 155.5,
-      "p95_ms_url_medians": 230.1,
+      "p50_ms_all_runs": 72.2,
+      "p95_ms_all_runs": 204.6,
+      "p50_ms_url_medians": 64.9,
+      "p95_ms_url_medians": 190.1,
       "median_recall_vs_chrome": 0.999,
       "p10_recall_vs_chrome": 0.9,
-      "peak_rss_mib": 73.8,
+      "peak_rss_mib": 74.0,
       "peak_pss_mib": null,
-      "http_pages_net_p50_ms": 155.5
+      "http_pages_net_p50_ms": 64.9
     },
     "lightpanda": {
       "rounds": 3,
@@ -165,8 +165,8 @@
       "p95_ms_all_runs": 2731.8,
       "p50_ms_url_medians": 824.0,
       "p95_ms_url_medians": 2603.7,
-      "median_recall_vs_chrome": 1.0,
-      "p10_recall_vs_chrome": 1.0,
+      "median_recall_vs_chrome": 0.0,
+      "p10_recall_vs_chrome": 0.0,
       "peak_rss_mib": 135.8,
       "peak_pss_mib": 133.2,
       "http_pages_net_p50_ms": 311.8
@@ -213,8 +213,8 @@
       "p95_ms_all_runs": 6190.5,
       "p50_ms_url_medians": 1184.6,
       "p95_ms_url_medians": 4766.3,
-      "median_recall_vs_chrome": 1.0,
-      "p10_recall_vs_chrome": 1.0,
+      "median_recall_vs_chrome": 0.0,
+      "p10_recall_vs_chrome": 0.0,
       "peak_rss_mib": 259.5,
       "peak_pss_mib": 248.4,
       "http_pages_net_p50_ms": 624.8
@@ -263,8 +263,8 @@
       "p95_ms_all_runs": 6422.0,
       "p50_ms_url_medians": 1574.1,
       "p95_ms_url_medians": 5380.8,
-      "median_recall_vs_chrome": 1.0,
-      "p10_recall_vs_chrome": 1.0,
+      "median_recall_vs_chrome": 0.0,
+      "p10_recall_vs_chrome": 0.0,
       "peak_rss_mib": 315.9,
       "peak_pss_mib": 311.9,
       "http_pages_net_p50_ms": 759.8
@@ -307,15 +307,15 @@
           "total": 8
         }
       },
-      "p50_ms_all_runs": 947.5,
-      "p95_ms_all_runs": 6280.9,
-      "p50_ms_url_medians": 953.4,
-      "p95_ms_url_medians": 4776.6,
+      "p50_ms_all_runs": 854.4,
+      "p95_ms_all_runs": 6182.0,
+      "p50_ms_url_medians": 851.7,
+      "p95_ms_url_medians": 4672.4,
       "median_recall_vs_chrome": 1.0,
       "p10_recall_vs_chrome": 1.0,
-      "peak_rss_mib": 840.6,
-      "peak_pss_mib": 481.3,
-      "http_pages_net_p50_ms": 417.8
+      "peak_rss_mib": 791.9,
+      "peak_pss_mib": 434.3,
+      "http_pages_net_p50_ms": 363.3
     },
     "blood_browser": {
       "rounds": 3,
@@ -359,8 +359,8 @@
       "p95_ms_all_runs": 6270.9,
       "p50_ms_url_medians": 1108.8,
       "p95_ms_url_medians": 5226.4,
-      "median_recall_vs_chrome": 1.0,
-      "p10_recall_vs_chrome": 1.0,
+      "median_recall_vs_chrome": 0.0,
+      "p10_recall_vs_chrome": 0.0,
       "peak_rss_mib": 451.1,
       "peak_pss_mib": 427.5,
       "http_pages_net_p50_ms": 461.0
@@ -368,26 +368,26 @@
     "kitesurf": {
       "rounds": 3,
       "total_runs": 90,
-      "runs_passed": 77,
-      "runs_pass_rate": 0.8556,
+      "runs_passed": 87,
+      "runs_pass_rate": 0.9667,
       "urls_total": 30,
       "urls_passed_majority": 29,
-      "urls_passed_all_rounds": 19,
+      "urls_passed_all_rounds": 29,
       "deterministic_failures": [
         "crates-tokio"
       ],
-      "errors": 11,
+      "errors": 0,
       "by_category_runs": {
         "static_docs": {
           "ok": 30,
           "total": 30
         },
         "modern_web": {
-          "ok": 33,
+          "ok": 36,
           "total": 36
         },
         "csr_spa": {
-          "ok": 14,
+          "ok": 21,
           "total": 24
         }
       },
@@ -405,15 +405,15 @@
           "total": 8
         }
       },
-      "p50_ms_all_runs": 1413.4,
-      "p95_ms_all_runs": 4226.0,
-      "p50_ms_url_medians": 1553.9,
-      "p95_ms_url_medians": 4193.3,
+      "p50_ms_all_runs": 1568.6,
+      "p95_ms_all_runs": 5166.2,
+      "p50_ms_url_medians": 1576.8,
+      "p95_ms_url_medians": 4942.5,
       "median_recall_vs_chrome": 1.0,
       "p10_recall_vs_chrome": 1.0,
-      "peak_rss_mib": 729.6,
-      "peak_pss_mib": 729.6,
-      "http_pages_net_p50_ms": 1083.0
+      "peak_rss_mib": 735.9,
+      "peak_pss_mib": 735.9,
+      "http_pages_net_p50_ms": 934.3
     },
     "camoufox": {
       "rounds": 3,
@@ -457,8 +457,8 @@
       "p95_ms_all_runs": 6649.9,
       "p50_ms_url_medians": 1291.3,
       "p95_ms_url_medians": 5192.9,
-      "median_recall_vs_chrome": 1.0,
-      "p10_recall_vs_chrome": 1.0,
+      "median_recall_vs_chrome": 0.0,
+      "p10_recall_vs_chrome": 0.0,
       "peak_rss_mib": 1651.3,
       "peak_pss_mib": 1270.6,
       "http_pages_net_p50_ms": 742.6
@@ -4397,14 +4397,14 @@
       "pages": 12,
       "assertions_ok": 8,
       "errors": 0,
-      "wall_seconds": 0.51,
-      "pages_per_sec": 23.53,
-      "peak_rss_mib": 73.8,
+      "wall_seconds": 0.206,
+      "pages_per_sec": 58.25,
+      "peak_rss_mib": 74.0,
       "runs": [
         {
           "assertions_ok": 8,
-          "wall_seconds": 0.51,
-          "peak_rss_mib": 73.8,
+          "wall_seconds": 0.206,
+          "peak_rss_mib": 74.0,
           "peak_pss_mib": null
         }
       ]
@@ -4706,8 +4706,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 107.9,
-          "median_net_ms": 107.9,
+          "median_ms": 16.6,
+          "median_net_ms": 16.6,
           "median_recall": 0.853
         },
         "lightpanda": {
@@ -4715,27 +4715,27 @@
           "total_rounds": 3,
           "median_ms": 139.2,
           "median_net_ms": 139.2,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 163.2,
           "median_net_ms": 163.2,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 212.3,
           "median_net_ms": 212.3,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 232.1,
-          "median_net_ms": 232.1,
+          "median_ms": 162.6,
+          "median_net_ms": 162.6,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -4743,13 +4743,13 @@
           "total_rounds": 3,
           "median_ms": 146.1,
           "median_net_ms": 146.1,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 501.0,
-          "median_net_ms": 501.0,
+          "median_ms": 448.6,
+          "median_net_ms": 448.6,
           "median_recall": 0.976
         },
         "camoufox": {
@@ -4757,7 +4757,7 @@
           "total_rounds": 3,
           "median_ms": 1282.7,
           "median_net_ms": 1282.7,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -4768,8 +4768,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 59.8,
-          "median_net_ms": 59.8,
+          "median_ms": 19.1,
+          "median_net_ms": 19.1,
           "median_recall": 1.0
         },
         "lightpanda": {
@@ -4777,27 +4777,27 @@
           "total_rounds": 3,
           "median_ms": 128.2,
           "median_net_ms": 128.2,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 245.9,
           "median_net_ms": 245.9,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 636.0,
           "median_net_ms": 636.0,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 265.3,
-          "median_net_ms": 265.3,
+          "median_ms": 226.8,
+          "median_net_ms": 226.8,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -4805,13 +4805,13 @@
           "total_rounds": 3,
           "median_ms": 172.7,
           "median_net_ms": 172.7,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 915.4,
-          "median_net_ms": 915.4,
+          "median_ms": 905.2,
+          "median_net_ms": 905.2,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -4819,7 +4819,7 @@
           "total_rounds": 3,
           "median_ms": 1066.1,
           "median_net_ms": 1066.1,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -4830,8 +4830,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 128.0,
-          "median_net_ms": 128.0,
+          "median_ms": 118.9,
+          "median_net_ms": 118.9,
           "median_recall": 0.999
         },
         "lightpanda": {
@@ -4839,27 +4839,27 @@
           "total_rounds": 3,
           "median_ms": 462.7,
           "median_net_ms": 462.7,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 529.2,
           "median_net_ms": 529.2,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 716.2,
           "median_net_ms": 716.2,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 597.2,
-          "median_net_ms": 597.2,
+          "median_ms": 490.3,
+          "median_net_ms": 490.3,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -4867,13 +4867,13 @@
           "total_rounds": 3,
           "median_ms": 464.0,
           "median_net_ms": 464.0,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1378.3,
-          "median_net_ms": 1378.3,
+          "median_ms": 1488.3,
+          "median_net_ms": 1488.3,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -4881,7 +4881,7 @@
           "total_rounds": 3,
           "median_ms": 622.3,
           "median_net_ms": 622.3,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -4892,8 +4892,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 104.2,
-          "median_net_ms": 104.2,
+          "median_ms": 24.4,
+          "median_net_ms": 24.4,
           "median_recall": 0.999
         },
         "lightpanda": {
@@ -4901,27 +4901,27 @@
           "total_rounds": 3,
           "median_ms": 193.0,
           "median_net_ms": 193.0,
-          "median_recall": 0.999
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 358.9,
           "median_net_ms": 358.9,
-          "median_recall": 0.999
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 1574.1,
           "median_net_ms": 1574.1,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 273.4,
-          "median_net_ms": 273.4,
+          "median_ms": 211.5,
+          "median_net_ms": 211.5,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -4929,13 +4929,13 @@
           "total_rounds": 3,
           "median_ms": 279.0,
           "median_net_ms": 279.0,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 835.2,
-          "median_net_ms": 835.2,
+          "median_ms": 1789.0,
+          "median_net_ms": 1789.0,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -4943,7 +4943,7 @@
           "total_rounds": 3,
           "median_ms": 594.5,
           "median_net_ms": 594.5,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -4954,8 +4954,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 155.5,
-          "median_net_ms": 155.5,
+          "median_ms": 234.6,
+          "median_net_ms": 234.6,
           "median_recall": 1.0
         },
         "lightpanda": {
@@ -4963,27 +4963,27 @@
           "total_rounds": 3,
           "median_ms": 282.1,
           "median_net_ms": 282.1,
-          "median_recall": 0.918
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 232.8,
           "median_net_ms": 232.8,
-          "median_recall": 0.889
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 309.4,
           "median_net_ms": 309.4,
-          "median_recall": 0.891
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 252.5,
-          "median_net_ms": 252.5,
+          "median_ms": 385.8,
+          "median_net_ms": 385.8,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -4991,21 +4991,21 @@
           "total_rounds": 3,
           "median_ms": 240.4,
           "median_net_ms": 240.4,
-          "median_recall": 0.9
+          "median_recall": 0.0
         },
         "kitesurf": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 476.4,
-          "median_net_ms": 476.4,
-          "median_recall": 0.904
+          "median_ms": 625.8,
+          "median_net_ms": 625.8,
+          "median_recall": 0.916
         },
         "camoufox": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 560.9,
           "median_net_ms": 560.9,
-          "median_recall": 0.904
+          "median_recall": 0.0
         }
       }
     },
@@ -5016,8 +5016,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 214.4,
-          "median_net_ms": 214.4,
+          "median_ms": 198.0,
+          "median_net_ms": 198.0,
           "median_recall": 1.0
         },
         "lightpanda": {
@@ -5025,27 +5025,27 @@
           "total_rounds": 3,
           "median_ms": 311.8,
           "median_net_ms": 311.8,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 306.5,
           "median_net_ms": 306.5,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 803.4,
           "median_net_ms": 803.4,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 389.6,
-          "median_net_ms": 389.6,
+          "median_ms": 192.2,
+          "median_net_ms": 192.2,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5053,13 +5053,13 @@
           "total_rounds": 3,
           "median_ms": 483.7,
           "median_net_ms": 483.7,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1112.0,
-          "median_net_ms": 1112.0,
+          "median_ms": 704.6,
+          "median_net_ms": 704.6,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -5067,7 +5067,7 @@
           "total_rounds": 3,
           "median_ms": 660.0,
           "median_net_ms": 660.0,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -5078,8 +5078,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 75.5,
-          "median_net_ms": 75.5,
+          "median_ms": 41.8,
+          "median_net_ms": 41.8,
           "median_recall": 1.0
         },
         "lightpanda": {
@@ -5087,27 +5087,27 @@
           "total_rounds": 3,
           "median_ms": 462.8,
           "median_net_ms": 462.8,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 635.5,
           "median_net_ms": 635.5,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 1122.9,
           "median_net_ms": 1122.9,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 417.8,
-          "median_net_ms": 417.8,
+          "median_ms": 363.3,
+          "median_net_ms": 363.3,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5115,13 +5115,13 @@
           "total_rounds": 3,
           "median_ms": 529.8,
           "median_net_ms": 529.8,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 941.4,
-          "median_net_ms": 941.4,
+          "median_ms": 902.0,
+          "median_net_ms": 902.0,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -5129,7 +5129,7 @@
           "total_rounds": 3,
           "median_ms": 656.8,
           "median_net_ms": 656.8,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -5140,8 +5140,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 177.6,
-          "median_net_ms": 177.6,
+          "median_ms": 106.6,
+          "median_net_ms": 106.6,
           "median_recall": 1.0
         },
         "lightpanda": {
@@ -5149,27 +5149,27 @@
           "total_rounds": 3,
           "median_ms": 293.0,
           "median_net_ms": 293.0,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 861.8,
           "median_net_ms": 861.8,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2514.1,
           "median_net_ms": 2514.1,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 640.5,
-          "median_net_ms": 640.5,
+          "median_ms": 494.1,
+          "median_net_ms": 494.1,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5177,13 +5177,13 @@
           "total_rounds": 3,
           "median_ms": 328.6,
           "median_net_ms": 328.6,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1185.6,
-          "median_net_ms": 1185.6,
+          "median_ms": 1263.3,
+          "median_net_ms": 1263.3,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -5191,7 +5191,7 @@
           "total_rounds": 3,
           "median_ms": 659.6,
           "median_net_ms": 659.6,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -5202,8 +5202,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 92.0,
-          "median_net_ms": 92.0,
+          "median_ms": 63.0,
+          "median_net_ms": 63.0,
           "median_recall": 1.0
         },
         "lightpanda": {
@@ -5211,27 +5211,27 @@
           "total_rounds": 3,
           "median_ms": 471.7,
           "median_net_ms": 471.7,
-          "median_recall": 0.999
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 1191.2,
           "median_net_ms": 1191.2,
-          "median_recall": 0.997
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2329.5,
           "median_net_ms": 2329.5,
-          "median_recall": 0.997
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 847.7,
-          "median_net_ms": 847.7,
+          "median_ms": 859.7,
+          "median_net_ms": 859.7,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5239,21 +5239,21 @@
           "total_rounds": 3,
           "median_ms": 2421.2,
           "median_net_ms": 2421.2,
-          "median_recall": 0.997
+          "median_recall": 0.0
         },
         "kitesurf": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1553.9,
-          "median_net_ms": 1553.9,
-          "median_recall": 0.997
+          "median_ms": 1758.3,
+          "median_net_ms": 1758.3,
+          "median_recall": 0.994
         },
         "camoufox": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 1113.6,
           "median_net_ms": 1113.6,
-          "median_recall": 0.997
+          "median_recall": 0.0
         }
       }
     },
@@ -5264,8 +5264,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 121.1,
-          "median_net_ms": 121.1,
+          "median_ms": 78.5,
+          "median_net_ms": 78.5,
           "median_recall": 1.0
         },
         "lightpanda": {
@@ -5273,27 +5273,27 @@
           "total_rounds": 3,
           "median_ms": 149.3,
           "median_net_ms": 149.3,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 161.4,
           "median_net_ms": 161.4,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 163.1,
           "median_net_ms": 163.1,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 187.7,
-          "median_net_ms": 187.7,
+          "median_ms": 64.7,
+          "median_net_ms": 64.7,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5301,13 +5301,13 @@
           "total_rounds": 3,
           "median_ms": 161.3,
           "median_net_ms": 161.3,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 254.0,
-          "median_net_ms": 254.0,
+          "median_ms": 219.5,
+          "median_net_ms": 219.5,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -5315,7 +5315,7 @@
           "total_rounds": 3,
           "median_ms": 511.0,
           "median_net_ms": 511.0,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -5326,8 +5326,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 271.1,
-          "median_net_ms": 271.1,
+          "median_ms": 87.1,
+          "median_net_ms": 87.1,
           "median_recall": 0.816
         },
         "lightpanda": {
@@ -5335,455 +5335,21 @@
           "total_rounds": 3,
           "median_ms": 959.3,
           "median_net_ms": 459.3,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 1568.5,
           "median_net_ms": 1068.5,
-          "median_recall": 0.99
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2643.2,
           "median_net_ms": 2143.2,
-          "median_recall": 0.994
-        },
-        "chrome_headless_shell": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1149.4,
-          "median_net_ms": 649.4,
-          "median_recall": 1.0
-        },
-        "blood_browser": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1178.9,
-          "median_net_ms": 678.9,
-          "median_recall": 1.0
-        },
-        "kitesurf": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 2461.6,
-          "median_net_ms": 1961.6,
-          "median_recall": 0.994
-        },
-        "camoufox": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1990.0,
-          "median_net_ms": 1490.0,
-          "median_recall": 1.0
-        }
-      }
-    },
-    "react-learn": {
-      "category": "modern_web",
-      "url": "https://react.dev/learn",
-      "engines": {
-        "http_curl_cffi": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 203.7,
-          "median_net_ms": 203.7,
-          "median_recall": 0.982
-        },
-        "lightpanda": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 884.8,
-          "median_net_ms": 384.8,
-          "median_recall": 1.0
-        },
-        "moli": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1448.3,
-          "median_net_ms": 948.3,
-          "median_recall": 1.0
-        },
-        "obscura": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1794.1,
-          "median_net_ms": 1294.1,
-          "median_recall": 1.0
-        },
-        "chrome_headless_shell": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1246.2,
-          "median_net_ms": 746.2,
-          "median_recall": 1.0
-        },
-        "blood_browser": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1157.4,
-          "median_net_ms": 657.4,
-          "median_recall": 1.0
-        },
-        "kitesurf": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1924.8,
-          "median_net_ms": 1424.8,
-          "median_recall": 1.0
-        },
-        "camoufox": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1337.1,
-          "median_net_ms": 837.1,
-          "median_recall": 1.0
-        }
-      }
-    },
-    "vue-guide": {
-      "category": "modern_web",
-      "url": "https://vuejs.org/guide/introduction.html",
-      "engines": {
-        "http_curl_cffi": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 188.5,
-          "median_net_ms": 188.5,
-          "median_recall": 0.944
-        },
-        "lightpanda": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 894.4,
-          "median_net_ms": 394.4,
-          "median_recall": 0.958
-        },
-        "moli": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1168.3,
-          "median_net_ms": 668.3,
-          "median_recall": 1.0
-        },
-        "obscura": {
-          "passed_rounds": 2,
-          "total_rounds": 3,
-          "median_ms": 1263.7,
-          "median_net_ms": 763.7,
-          "median_recall": 1.0
-        },
-        "chrome_headless_shell": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1130.1,
-          "median_net_ms": 630.1,
-          "median_recall": 1.0
-        },
-        "blood_browser": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 961.0,
-          "median_net_ms": 461.0,
-          "median_recall": 1.0
-        },
-        "kitesurf": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1583.0,
-          "median_net_ms": 1083.0,
-          "median_recall": 1.0
-        },
-        "camoufox": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1300.0,
-          "median_net_ms": 800.0,
-          "median_recall": 1.0
-        }
-      }
-    },
-    "svelte-docs": {
-      "category": "modern_web",
-      "url": "https://svelte.dev/docs/svelte/overview",
-      "engines": {
-        "http_curl_cffi": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 162.0,
-          "median_net_ms": 162.0,
-          "median_recall": 1.0
-        },
-        "lightpanda": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 858.5,
-          "median_net_ms": 358.5,
-          "median_recall": 1.0
-        },
-        "moli": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 875.8,
-          "median_net_ms": 375.8,
-          "median_recall": 1.0
-        },
-        "obscura": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1284.8,
-          "median_net_ms": 784.8,
-          "median_recall": 1.0
-        },
-        "chrome_headless_shell": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 871.1,
-          "median_net_ms": 371.1,
-          "median_recall": 1.0
-        },
-        "blood_browser": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1422.1,
-          "median_net_ms": 922.1,
-          "median_recall": 1.0
-        },
-        "kitesurf": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1183.1,
-          "median_net_ms": 683.1,
-          "median_recall": 1.0
-        },
-        "camoufox": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1317.4,
-          "median_net_ms": 817.4,
-          "median_recall": 1.0
-        }
-      }
-    },
-    "astro-docs": {
-      "category": "modern_web",
-      "url": "https://docs.astro.build/en/getting-started/",
-      "engines": {
-        "http_curl_cffi": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 75.4,
-          "median_net_ms": 75.4,
-          "median_recall": 1.0
-        },
-        "lightpanda": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 638.0,
-          "median_net_ms": 138.0,
-          "median_recall": 0.946
-        },
-        "moli": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 836.6,
-          "median_net_ms": 336.6,
-          "median_recall": 0.946
-        },
-        "obscura": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1005.3,
-          "median_net_ms": 505.3,
-          "median_recall": 0.946
-        },
-        "chrome_headless_shell": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 830.3,
-          "median_net_ms": 330.3,
-          "median_recall": 1.0
-        },
-        "blood_browser": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 777.2,
-          "median_net_ms": 277.2,
-          "median_recall": 0.946
-        },
-        "kitesurf": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1046.9,
-          "median_net_ms": 546.9,
-          "median_recall": 0.946
-        },
-        "camoufox": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1068.4,
-          "median_net_ms": 568.4,
-          "median_recall": 0.946
-        }
-      }
-    },
-    "tailwind-docs": {
-      "category": "modern_web",
-      "url": "https://tailwindcss.com/docs/installation/using-vite",
-      "engines": {
-        "http_curl_cffi": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 195.0,
-          "median_net_ms": 195.0,
-          "median_recall": 1.0
-        },
-        "lightpanda": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 707.0,
-          "median_net_ms": 207.0,
-          "median_recall": 1.0
-        },
-        "moli": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 940.9,
-          "median_net_ms": 440.9,
-          "median_recall": 1.0
-        },
-        "obscura": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1227.3,
-          "median_net_ms": 727.3,
-          "median_recall": 1.0
-        },
-        "chrome_headless_shell": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 833.7,
-          "median_net_ms": 333.7,
-          "median_recall": 1.0
-        },
-        "blood_browser": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 875.7,
-          "median_net_ms": 375.7,
-          "median_recall": 1.0
-        },
-        "kitesurf": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1397.3,
-          "median_net_ms": 897.3,
-          "median_recall": 1.0
-        },
-        "camoufox": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1156.6,
-          "median_net_ms": 656.6,
-          "median_recall": 1.0
-        }
-      }
-    },
-    "playwright-docs": {
-      "category": "modern_web",
-      "url": "https://playwright.dev/docs/intro",
-      "engines": {
-        "http_curl_cffi": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 66.1,
-          "median_net_ms": 66.1,
-          "median_recall": 0.99
-        },
-        "lightpanda": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 672.4,
-          "median_net_ms": 172.4,
-          "median_recall": 1.0
-        },
-        "moli": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1178.0,
-          "median_net_ms": 678.0,
-          "median_recall": 1.0
-        },
-        "obscura": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1083.3,
-          "median_net_ms": 583.3,
-          "median_recall": 1.0
-        },
-        "chrome_headless_shell": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 705.4,
-          "median_net_ms": 205.4,
-          "median_recall": 1.0
-        },
-        "blood_browser": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 889.2,
-          "median_net_ms": 389.2,
-          "median_recall": 1.0
-        },
-        "kitesurf": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1146.8,
-          "median_net_ms": 646.8,
-          "median_recall": 1.0
-        },
-        "camoufox": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1038.0,
-          "median_net_ms": 538.0,
-          "median_recall": 1.0
-        }
-      }
-    },
-    "vite-guide": {
-      "category": "modern_web",
-      "url": "https://vite.dev/guide/",
-      "engines": {
-        "http_curl_cffi": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 190.0,
-          "median_net_ms": 190.0,
-          "median_recall": 0.899
-        },
-        "lightpanda": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 789.4,
-          "median_net_ms": 289.4,
-          "median_recall": 0.988
-        },
-        "moli": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 933.5,
-          "median_net_ms": 433.5,
-          "median_recall": 0.968
-        },
-        "obscura": {
-          "passed_rounds": 3,
-          "total_rounds": 3,
-          "median_ms": 1057.2,
-          "median_net_ms": 557.2,
-          "median_recall": 0.968
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
@@ -5795,23 +5361,457 @@
         "blood_browser": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 878.2,
-          "median_net_ms": 378.2,
-          "median_recall": 0.988
+          "median_ms": 1178.9,
+          "median_net_ms": 678.9,
+          "median_recall": 0.0
         },
         "kitesurf": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1691.8,
-          "median_net_ms": 1191.8,
+          "median_ms": 2536.0,
+          "median_net_ms": 2036.0,
+          "median_recall": 0.994
+        },
+        "camoufox": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1990.0,
+          "median_net_ms": 1490.0,
+          "median_recall": 0.0
+        }
+      }
+    },
+    "react-learn": {
+      "category": "modern_web",
+      "url": "https://react.dev/learn",
+      "engines": {
+        "http_curl_cffi": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 78.5,
+          "median_net_ms": 78.5,
+          "median_recall": 0.982
+        },
+        "lightpanda": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 884.8,
+          "median_net_ms": 384.8,
+          "median_recall": 0.0
+        },
+        "moli": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1448.3,
+          "median_net_ms": 948.3,
+          "median_recall": 0.0
+        },
+        "obscura": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1794.1,
+          "median_net_ms": 1294.1,
+          "median_recall": 0.0
+        },
+        "chrome_headless_shell": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1121.8,
+          "median_net_ms": 621.8,
+          "median_recall": 1.0
+        },
+        "blood_browser": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1157.4,
+          "median_net_ms": 657.4,
+          "median_recall": 0.0
+        },
+        "kitesurf": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1779.9,
+          "median_net_ms": 1279.9,
+          "median_recall": 1.0
+        },
+        "camoufox": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1337.1,
+          "median_net_ms": 837.1,
+          "median_recall": 0.0
+        }
+      }
+    },
+    "vue-guide": {
+      "category": "modern_web",
+      "url": "https://vuejs.org/guide/introduction.html",
+      "engines": {
+        "http_curl_cffi": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 34.5,
+          "median_net_ms": 34.5,
+          "median_recall": 0.913
+        },
+        "lightpanda": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 894.4,
+          "median_net_ms": 394.4,
+          "median_recall": 0.0
+        },
+        "moli": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1168.3,
+          "median_net_ms": 668.3,
+          "median_recall": 0.0
+        },
+        "obscura": {
+          "passed_rounds": 2,
+          "total_rounds": 3,
+          "median_ms": 1263.7,
+          "median_net_ms": 763.7,
+          "median_recall": 0.0
+        },
+        "chrome_headless_shell": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 843.7,
+          "median_net_ms": 343.7,
+          "median_recall": 1.0
+        },
+        "blood_browser": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 961.0,
+          "median_net_ms": 461.0,
+          "median_recall": 0.0
+        },
+        "kitesurf": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1267.5,
+          "median_net_ms": 767.5,
           "median_recall": 0.966
+        },
+        "camoufox": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1300.0,
+          "median_net_ms": 800.0,
+          "median_recall": 0.0
+        }
+      }
+    },
+    "svelte-docs": {
+      "category": "modern_web",
+      "url": "https://svelte.dev/docs/svelte/overview",
+      "engines": {
+        "http_curl_cffi": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 64.9,
+          "median_net_ms": 64.9,
+          "median_recall": 1.0
+        },
+        "lightpanda": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 858.5,
+          "median_net_ms": 358.5,
+          "median_recall": 0.0
+        },
+        "moli": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 875.8,
+          "median_net_ms": 375.8,
+          "median_recall": 0.0
+        },
+        "obscura": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1284.8,
+          "median_net_ms": 784.8,
+          "median_recall": 0.0
+        },
+        "chrome_headless_shell": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 696.1,
+          "median_net_ms": 196.1,
+          "median_recall": 1.0
+        },
+        "blood_browser": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1422.1,
+          "median_net_ms": 922.1,
+          "median_recall": 0.0
+        },
+        "kitesurf": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1071.3,
+          "median_net_ms": 571.3,
+          "median_recall": 1.0
+        },
+        "camoufox": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1317.4,
+          "median_net_ms": 817.4,
+          "median_recall": 0.0
+        }
+      }
+    },
+    "astro-docs": {
+      "category": "modern_web",
+      "url": "https://docs.astro.build/en/getting-started/",
+      "engines": {
+        "http_curl_cffi": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 54.4,
+          "median_net_ms": 54.4,
+          "median_recall": 1.0
+        },
+        "lightpanda": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 638.0,
+          "median_net_ms": 138.0,
+          "median_recall": 0.0
+        },
+        "moli": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 836.6,
+          "median_net_ms": 336.6,
+          "median_recall": 0.0
+        },
+        "obscura": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1005.3,
+          "median_net_ms": 505.3,
+          "median_recall": 0.0
+        },
+        "chrome_headless_shell": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 741.1,
+          "median_net_ms": 241.1,
+          "median_recall": 1.0
+        },
+        "blood_browser": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 777.2,
+          "median_net_ms": 277.2,
+          "median_recall": 0.0
+        },
+        "kitesurf": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 955.6,
+          "median_net_ms": 455.6,
+          "median_recall": 1.0
+        },
+        "camoufox": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1068.4,
+          "median_net_ms": 568.4,
+          "median_recall": 0.0
+        }
+      }
+    },
+    "tailwind-docs": {
+      "category": "modern_web",
+      "url": "https://tailwindcss.com/docs/installation/using-vite",
+      "engines": {
+        "http_curl_cffi": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 43.5,
+          "median_net_ms": 43.5,
+          "median_recall": 1.0
+        },
+        "lightpanda": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 707.0,
+          "median_net_ms": 207.0,
+          "median_recall": 0.0
+        },
+        "moli": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 940.9,
+          "median_net_ms": 440.9,
+          "median_recall": 0.0
+        },
+        "obscura": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1227.3,
+          "median_net_ms": 727.3,
+          "median_recall": 0.0
+        },
+        "chrome_headless_shell": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 785.3,
+          "median_net_ms": 285.3,
+          "median_recall": 1.0
+        },
+        "blood_browser": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 875.7,
+          "median_net_ms": 375.7,
+          "median_recall": 0.0
+        },
+        "kitesurf": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1434.3,
+          "median_net_ms": 934.3,
+          "median_recall": 1.0
+        },
+        "camoufox": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1156.6,
+          "median_net_ms": 656.6,
+          "median_recall": 0.0
+        }
+      }
+    },
+    "playwright-docs": {
+      "category": "modern_web",
+      "url": "https://playwright.dev/docs/intro",
+      "engines": {
+        "http_curl_cffi": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 21.7,
+          "median_net_ms": 21.7,
+          "median_recall": 0.99
+        },
+        "lightpanda": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 672.4,
+          "median_net_ms": 172.4,
+          "median_recall": 0.0
+        },
+        "moli": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1178.0,
+          "median_net_ms": 678.0,
+          "median_recall": 0.0
+        },
+        "obscura": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1083.3,
+          "median_net_ms": 583.3,
+          "median_recall": 0.0
+        },
+        "chrome_headless_shell": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 681.5,
+          "median_net_ms": 181.5,
+          "median_recall": 1.0
+        },
+        "blood_browser": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 889.2,
+          "median_net_ms": 389.2,
+          "median_recall": 0.0
+        },
+        "kitesurf": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1126.1,
+          "median_net_ms": 626.1,
+          "median_recall": 1.0
+        },
+        "camoufox": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1038.0,
+          "median_net_ms": 538.0,
+          "median_recall": 0.0
+        }
+      }
+    },
+    "vite-guide": {
+      "category": "modern_web",
+      "url": "https://vite.dev/guide/",
+      "engines": {
+        "http_curl_cffi": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 72.2,
+          "median_net_ms": 72.2,
+          "median_recall": 0.897
+        },
+        "lightpanda": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 789.4,
+          "median_net_ms": 289.4,
+          "median_recall": 0.0
+        },
+        "moli": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 933.5,
+          "median_net_ms": 433.5,
+          "median_recall": 0.0
+        },
+        "obscura": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1057.2,
+          "median_net_ms": 557.2,
+          "median_recall": 0.0
+        },
+        "chrome_headless_shell": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 758.3,
+          "median_net_ms": 258.3,
+          "median_recall": 1.0
+        },
+        "blood_browser": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 878.2,
+          "median_net_ms": 378.2,
+          "median_recall": 0.0
+        },
+        "kitesurf": {
+          "passed_rounds": 3,
+          "total_rounds": 3,
+          "median_ms": 1576.8,
+          "median_net_ms": 1076.8,
+          "median_recall": 0.989
         },
         "camoufox": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 1248.4,
           "median_net_ms": 748.4,
-          "median_recall": 0.968
+          "median_recall": 0.0
         }
       }
     },
@@ -5822,36 +5822,36 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 230.5,
-          "median_net_ms": 230.5,
-          "median_recall": 0.969
+          "median_ms": 64.2,
+          "median_net_ms": 64.2,
+          "median_recall": 0.785
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 1056.7,
           "median_net_ms": 556.7,
-          "median_recall": 0.983
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 1531.3,
           "median_net_ms": 1031.3,
-          "median_recall": 0.988
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 3801.9,
           "median_net_ms": 3301.9,
-          "median_recall": 0.984
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1011.4,
-          "median_net_ms": 511.4,
+          "median_ms": 895.4,
+          "median_net_ms": 395.4,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5859,21 +5859,21 @@
           "total_rounds": 3,
           "median_ms": 1141.4,
           "median_net_ms": 641.4,
-          "median_recall": 0.983
+          "median_recall": 0.0
         },
         "kitesurf": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2101.2,
-          "median_net_ms": 1601.2,
-          "median_recall": 0.975
+          "median_ms": 1921.7,
+          "median_net_ms": 1421.7,
+          "median_recall": 0.785
         },
         "camoufox": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 1388.0,
           "median_net_ms": 888.0,
-          "median_recall": 0.795
+          "median_recall": 0.0
         }
       }
     },
@@ -5884,8 +5884,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 226.6,
-          "median_net_ms": 226.6,
+          "median_ms": 100.2,
+          "median_net_ms": 100.2,
           "median_recall": 0.984
         },
         "lightpanda": {
@@ -5893,14 +5893,14 @@
           "total_rounds": 3,
           "median_ms": 1057.5,
           "median_net_ms": 557.5,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 1449.2,
           "median_net_ms": 949.2,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 0,
@@ -5912,8 +5912,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1191.4,
-          "median_net_ms": 691.4,
+          "median_ms": 1097.8,
+          "median_net_ms": 597.8,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5921,13 +5921,13 @@
           "total_rounds": 3,
           "median_ms": 1392.6,
           "median_net_ms": 892.6,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
-          "passed_rounds": 2,
+          "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2312.2,
-          "median_net_ms": 1812.2,
+          "median_ms": 2618.5,
+          "median_net_ms": 2118.5,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -5935,7 +5935,7 @@
           "total_rounds": 3,
           "median_ms": 1596.9,
           "median_net_ms": 1096.9,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -5946,8 +5946,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 206.1,
-          "median_net_ms": 206.1,
+          "median_ms": 67.9,
+          "median_net_ms": 67.9,
           "median_recall": 1.0
         },
         "lightpanda": {
@@ -5955,27 +5955,27 @@
           "total_rounds": 3,
           "median_ms": 1020.7,
           "median_net_ms": 520.7,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 1290.4,
           "median_net_ms": 790.4,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 1836.6,
           "median_net_ms": 1336.6,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1127.1,
-          "median_net_ms": 627.1,
+          "median_ms": 974.9,
+          "median_net_ms": 474.9,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5983,13 +5983,13 @@
           "total_rounds": 3,
           "median_ms": 1076.3,
           "median_net_ms": 576.3,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
-          "passed_rounds": 2,
+          "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2952.1,
-          "median_net_ms": 2452.1,
+          "median_ms": 3263.1,
+          "median_net_ms": 2763.1,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -5997,7 +5997,7 @@
           "total_rounds": 3,
           "median_ms": 1723.2,
           "median_net_ms": 1223.2,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -6008,8 +6008,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 113.3,
-          "median_net_ms": 113.3,
+          "median_ms": 100.3,
+          "median_net_ms": 100.3,
           "median_recall": 0.996
         },
         "lightpanda": {
@@ -6017,27 +6017,27 @@
           "total_rounds": 3,
           "median_ms": 624.3,
           "median_net_ms": 124.3,
-          "median_recall": 0.997
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2298.0,
           "median_net_ms": 1798.0,
-          "median_recall": 0.982
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 1094.8,
           "median_net_ms": 594.8,
-          "median_recall": 0.996
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1594.7,
-          "median_net_ms": 1094.7,
+          "median_ms": 1819.6,
+          "median_net_ms": 1319.6,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6045,13 +6045,13 @@
           "total_rounds": 3,
           "median_ms": 3939.0,
           "median_net_ms": 3439.0,
-          "median_recall": 0.996
+          "median_recall": 0.0
         },
         "kitesurf": {
-          "passed_rounds": 2,
+          "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1218.7,
-          "median_net_ms": 718.6,
+          "median_ms": 1320.1,
+          "median_net_ms": 820.1,
           "median_recall": 0.997
         },
         "camoufox": {
@@ -6059,7 +6059,7 @@
           "total_rounds": 3,
           "median_ms": 1050.5,
           "median_net_ms": 550.5,
-          "median_recall": 0.996
+          "median_recall": 0.0
         }
       }
     },
@@ -6079,27 +6079,27 @@
           "total_rounds": 3,
           "median_ms": 2389.0,
           "median_net_ms": 389.0,
-          "median_recall": 0.966
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 6231.0,
           "median_net_ms": 4231.0,
-          "median_recall": 0.998
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 6433.4,
           "median_net_ms": 4433.4,
-          "median_recall": 0.968
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 6282.0,
-          "median_net_ms": 4282.0,
+          "median_ms": 6186.5,
+          "median_net_ms": 4186.5,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6107,7 +6107,7 @@
           "total_rounds": 3,
           "median_ms": 6279.8,
           "median_net_ms": 4279.8,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
           "passed_rounds": 0,
@@ -6121,7 +6121,7 @@
           "total_rounds": 3,
           "median_ms": 6683.8,
           "median_net_ms": 4683.8,
-          "median_recall": 0.961
+          "median_recall": 0.0
         }
       }
     },
@@ -6141,27 +6141,27 @@
           "total_rounds": 3,
           "median_ms": 2751.6,
           "median_net_ms": 751.6,
-          "median_recall": 0.939
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2976.1,
           "median_net_ms": 976.1,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 3096.6,
           "median_net_ms": 1096.6,
-          "median_recall": 0.939
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2936.6,
-          "median_net_ms": 936.6,
+          "median_ms": 2821.9,
+          "median_net_ms": 821.9,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6169,13 +6169,13 @@
           "total_rounds": 3,
           "median_ms": 2953.1,
           "median_net_ms": 953.1,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
-          "passed_rounds": 2,
+          "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 4409.6,
-          "median_net_ms": 2409.6,
+          "median_ms": 5407.9,
+          "median_net_ms": 3407.9,
           "median_recall": 0.895
         },
         "camoufox": {
@@ -6183,7 +6183,7 @@
           "total_rounds": 3,
           "median_ms": 2959.2,
           "median_net_ms": 959.2,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -6203,27 +6203,27 @@
           "total_rounds": 3,
           "median_ms": 2283.5,
           "median_net_ms": 283.5,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2508.4,
           "median_net_ms": 508.4,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2484.3,
           "median_net_ms": 484.3,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2462.9,
-          "median_net_ms": 462.9,
+          "median_ms": 2200.9,
+          "median_net_ms": 200.9,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6231,13 +6231,13 @@
           "total_rounds": 3,
           "median_ms": 2475.1,
           "median_net_ms": 475.1,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
-          "passed_rounds": 2,
+          "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2834.4,
-          "median_net_ms": 834.5,
+          "median_ms": 2404.4,
+          "median_net_ms": 404.4,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -6245,7 +6245,7 @@
           "total_rounds": 3,
           "median_ms": 2764.9,
           "median_net_ms": 764.9,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -6265,27 +6265,27 @@
           "total_rounds": 3,
           "median_ms": 12460.1,
           "median_net_ms": 10460.1,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 12832.3,
           "median_net_ms": 10832.3,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 12803.0,
           "median_net_ms": 10803.0,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 12770.6,
-          "median_net_ms": 10770.6,
+          "median_ms": 12527.3,
+          "median_net_ms": 10527.3,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6293,13 +6293,13 @@
           "total_rounds": 3,
           "median_ms": 12756.3,
           "median_net_ms": 10756.3,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
-          "passed_rounds": 2,
+          "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 12641.1,
-          "median_net_ms": 10641.1,
+          "median_ms": 12585.6,
+          "median_net_ms": 10585.6,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -6307,7 +6307,7 @@
           "total_rounds": 3,
           "median_ms": 13058.4,
           "median_net_ms": 11058.4,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -6327,27 +6327,27 @@
           "total_rounds": 3,
           "median_ms": 2423.0,
           "median_net_ms": 423.0,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2315.0,
           "median_net_ms": 315.0,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2971.7,
           "median_net_ms": 971.7,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2607.6,
-          "median_net_ms": 607.6,
+          "median_ms": 2320.4,
+          "median_net_ms": 320.4,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6355,13 +6355,13 @@
           "total_rounds": 3,
           "median_ms": 3154.4,
           "median_net_ms": 1154.4,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
-          "passed_rounds": 2,
+          "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 3868.9,
-          "median_net_ms": 1868.9,
+          "median_ms": 2599.0,
+          "median_net_ms": 599.0,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -6369,7 +6369,7 @@
           "total_rounds": 3,
           "median_ms": 3370.7,
           "median_net_ms": 1370.7,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -6389,27 +6389,27 @@
           "total_rounds": 3,
           "median_ms": 2125.4,
           "median_net_ms": 125.4,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2347.3,
           "median_net_ms": 347.3,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2264.2,
           "median_net_ms": 264.2,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2268.5,
-          "median_net_ms": 268.5,
+          "median_ms": 2120.4,
+          "median_net_ms": 120.4,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6417,13 +6417,13 @@
           "total_rounds": 3,
           "median_ms": 2204.9,
           "median_net_ms": 204.9,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
-          "passed_rounds": 2,
+          "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2617.0,
-          "median_net_ms": 617.0,
+          "median_ms": 2374.1,
+          "median_net_ms": 374.1,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -6431,7 +6431,7 @@
           "total_rounds": 3,
           "median_ms": 2664.7,
           "median_net_ms": 664.7,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -6451,27 +6451,27 @@
           "total_rounds": 3,
           "median_ms": 2055.5,
           "median_net_ms": 55.5,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2224.3,
           "median_net_ms": 224.3,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2341.8,
           "median_net_ms": 341.8,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2152.1,
-          "median_net_ms": 152.1,
+          "median_ms": 2096.7,
+          "median_net_ms": 96.7,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6479,13 +6479,13 @@
           "total_rounds": 3,
           "median_ms": 2178.8,
           "median_net_ms": 178.8,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
-          "passed_rounds": 2,
+          "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2258.7,
-          "median_net_ms": 258.7,
+          "median_ms": 2196.4,
+          "median_net_ms": 196.4,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -6493,7 +6493,7 @@
           "total_rounds": 3,
           "median_ms": 2439.9,
           "median_net_ms": 439.9,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     },
@@ -6504,8 +6504,8 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 111.8,
-          "median_net_ms": 111.8,
+          "median_ms": 63.3,
+          "median_net_ms": 63.3,
           "median_recall": 0.976
         },
         "lightpanda": {
@@ -6513,27 +6513,27 @@
           "total_rounds": 3,
           "median_ms": 2321.4,
           "median_net_ms": 321.4,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2624.8,
           "median_net_ms": 624.8,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "obscura": {
           "passed_rounds": 3,
           "total_rounds": 3,
           "median_ms": 2755.8,
           "median_net_ms": 755.8,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2488.5,
-          "median_net_ms": 488.5,
+          "median_ms": 2462.5,
+          "median_net_ms": 462.5,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6541,13 +6541,13 @@
           "total_rounds": 3,
           "median_ms": 2407.1,
           "median_net_ms": 407.1,
-          "median_recall": 1.0
+          "median_recall": 0.0
         },
         "kitesurf": {
-          "passed_rounds": 2,
+          "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 3686.4,
-          "median_net_ms": 1686.4,
+          "median_ms": 4244.5,
+          "median_net_ms": 2244.5,
           "median_recall": 1.0
         },
         "camoufox": {
@@ -6555,7 +6555,7 @@
           "total_rounds": 3,
           "median_ms": 2742.6,
           "median_net_ms": 742.6,
-          "median_recall": 1.0
+          "median_recall": 0.0
         }
       }
     }

@@ -4,7 +4,7 @@
   "pages": 12,
   "assertions_ok": 8,
   "errors": 0,
-  "wall_seconds": 0.51,
-  "pages_per_sec": 23.53,
-  "peak_rss_mib": 73.8
+  "wall_seconds": 0.206,
+  "pages_per_sec": 58.25,
+  "peak_rss_mib": 74.0
 }

@@ -155,7 +155,7 @@ def main() -> None:
             md = raw_by_key.get((int(r.get("round", 1)), r["id"]), "")
             gt = gt_tokens_by_id.get(r["id"])
             rec_val: float | None = None
-            if r["assertions_ok"] and gt:
+            if r["assertions_ok"] and gt and (eng == "chrome_headless_shell" or raw_rows):
                 if eng == "chrome_headless_shell":
                     rec_val = 1.0
                 else:

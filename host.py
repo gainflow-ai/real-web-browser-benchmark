@@ -82,14 +82,20 @@ def process_tree(root_pid: int) -> list[tuple[int, int]]:
 
 
 def _pss_kb(pid: int) -> int | None:
+    path = pathlib.Path(f"/proc/{pid}/smaps_rollup")
     try:
-        for line in pathlib.Path(f"/proc/{pid}/smaps_rollup").read_text().splitlines():
-            if line.startswith("Pss:"):
-                return int(line.split()[1])
+        text = path.read_text()
     except (FileNotFoundError, ProcessLookupError):
         return 0  # exited between the two reads
+    except PermissionError:
+        text = _run(["sudo", "-n", "cat", str(path)])
+        if not text:
+            return None
     except OSError:
         return None
+    for line in text.splitlines():
+        if line.startswith("Pss:"):
+            return int(line.split()[1])
     return 0
 
 

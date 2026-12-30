@@ -20,11 +20,15 @@ BINS_DIR = pathlib.Path(os.environ.get("BENCH_BINS_DIR", str(ROOT / "bins")))
 ENGINES = [
     "http_curl_cffi",
     "lightpanda",
+    "moli",
+    "obscura",
     "chrome_headless_shell",
     "blood_browser",
+    "kitesurf",
     "camoufox",
 ]
 BROWSERS = [e for e in ENGINES if e != "http_curl_cffi"]
+KITESURF_IMAGE = os.environ.get("KITESURF_IMAGE", "ghcr.io/cloudflare/kitesurf:2026.12.7")
 
 
 def pctile(vals: list[float], p: float) -> float | None:
@@ -250,7 +254,7 @@ def main() -> None:
     ]
     for eng, entry in suite1_summary.items():
         entry["http_pages_net_p50_ms"] = median_or_none(
-            [e[eng]["median_net_ms"] for e in http_pages if e[eng]["median_net_ms"] is not None]
+            [e[eng]["median_net_ms"] for e in http_pages if eng in e and e[eng]["median_net_ms"] is not None]
         )
 
     suite2a: dict[str, Any] = {}
@@ -267,7 +271,11 @@ def main() -> None:
         "chrome_headless_shell",
         "lightpanda",
         "lightpanda_4conn",
+        "moli",
+        "obscura",
         "blood_browser",
+        "kitesurf",
+        "kitesurf_4conn",
         "camoufox",
     ]:
         if runs := load_runs(f"suite3_{key}"):
@@ -281,6 +289,21 @@ def main() -> None:
 
     blood_bin = next(iter(sorted(BINS_DIR.glob("blood-browser*"))), None)
     lp_bin = next(iter(sorted(BINS_DIR.glob("lightpanda*"))), None)
+    moli_bin = BINS_DIR / "moli" if (BINS_DIR / "moli").is_file() else None
+    obscura_bin = BINS_DIR / "obscura" if (BINS_DIR / "obscura").is_file() else None
+
+    kitesurf_digest = None
+    try:
+        import subprocess
+        out = subprocess.check_output(
+            ["docker", "image", "inspect", "--format", "{{index .RepoDigests 0}}", KITESURF_IMAGE],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        if out:
+            kitesurf_digest = out
+    except Exception:
+        pass
 
     host = load_json(RES / "host_info.json") or {}
     packages = host.get("packages", {})
@@ -302,6 +325,21 @@ def main() -> None:
                 "version": "1.0.11",
                 "size_bytes": lp_bin.stat().st_size if lp_bin and lp_bin.exists() else None,
                 "sha256": sha256_file(lp_bin) if lp_bin else None,
+            },
+            "moli": {
+                "version": "1.1.38",
+                "size_bytes": moli_bin.stat().st_size if moli_bin and moli_bin.exists() else None,
+                "sha256": sha256_file(moli_bin) if moli_bin else None,
+            },
+            "obscura": {
+                "version": "0.3.0",
+                "size_bytes": obscura_bin.stat().st_size if obscura_bin and obscura_bin.exists() else None,
+                "sha256": sha256_file(obscura_bin) if obscura_bin else None,
+            },
+            "kitesurf": {
+                "version": KITESURF_IMAGE.rsplit(":", 1)[-1],
+                "image": KITESURF_IMAGE,
+                "repo_digest": kitesurf_digest,
             },
             "chrome_headless_shell": {"version": "chromium_headless_shell-1255"},
             "camoufox": {"version": packages.get("camoufox", "0.5")},

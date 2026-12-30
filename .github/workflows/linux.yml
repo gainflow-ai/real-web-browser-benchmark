@@ -1,6 +1,17 @@
 name: Linux x86_64 run
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      engines:
+        description: "Space-separated browsers (default: all 7)"
+        required: false
+        default: "chrome_headless_shell lightpanda moli obscura blood_browser kitesurf camoufox"
+      run_http:
+        description: "Also run plain HTTP baseline"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -8,9 +19,10 @@ permissions:
 jobs:
   benchmark:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       BENCH_OUT_DIR: ${{ github.workspace }}/results-linux-x86_64
+      KITESURF_IMAGE: ghcr.io/cloudflare/kitesurf:2026.12.7
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
@@ -25,13 +37,36 @@ jobs:
           playwright install --with-deps chromium-headless-shell firefox
           camoufox fetch
           ./download_bins.sh
+          docker pull "$KITESURF_IMAGE"
       - name: Plain HTTP
+        if: ${{ inputs.run_http == true || inputs.run_http == '' }}
         run: python run_http.py --rounds 3
-      - name: Browsers
-        run: python run_browsers.py --rounds 3 chrome_headless_shell lightpanda blood_browser
+      - name: Core browsers (Chrome, Lightpanda, Blood Browser)
+        run: |
+          for e in chrome_headless_shell lightpanda blood_browser; do
+            case " ${{ inputs.engines }} " in
+              *" $e "*) python run_browsers.py --rounds 3 "$e" ;;
+            esac
+          done
+      - name: Rust browsers (Moli, Obscura)
+        run: |
+          for e in moli obscura; do
+            case " ${{ inputs.engines }} " in
+              *" $e "*) python run_browsers.py --rounds 3 "$e" ;;
+            esac
+          done
+      - name: Cloudflare Kitesurf (Docker)
+        continue-on-error: true
+        run: |
+          case " ${{ inputs.engines }} " in
+            *" kitesurf "*) python run_browsers.py --rounds 3 kitesurf ;;
+          esac
       - name: Camoufox
         continue-on-error: true
-        run: python run_browsers.py --rounds 3 camoufox
+        run: |
+          case " ${{ inputs.engines }} " in
+            *" camoufox "*) python run_browsers.py --rounds 3 camoufox ;;
+          esac
       - name: Analyze
         run: python analyze.py
       - name: Push results to their own branch

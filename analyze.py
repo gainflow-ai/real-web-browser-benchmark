@@ -9,6 +9,8 @@ import pathlib
 import statistics
 from typing import Any
 
+import playwright
+
 from extract import tokenize_words
 from host import OUT_DIR as RES
 
@@ -125,6 +127,18 @@ def memory_suite(stem: str) -> dict[str, Any] | None:
             if "rss_mib" in s
         ],
     }
+
+
+def chrome_headless_shell_info() -> dict[str, str]:
+    """Chrome build that the installed Playwright drives, read from its browsers.json."""
+    spec = pathlib.Path(playwright.__file__).parent / "driver" / "package" / "browsers.json"
+    for entry in json.loads(spec.read_text(encoding="utf-8"))["browsers"]:
+        if entry["name"] == "chromium-headless-shell":
+            return {
+                "version": f"chromium_headless_shell-{entry['revision']}",
+                "browser_version": entry.get("browserVersion", ""),
+            }
+    raise RuntimeError("chromium-headless-shell is missing from Playwright's browsers.json")
 
 
 def main() -> None:
@@ -317,17 +331,17 @@ def main() -> None:
         },
         "binaries": {
             "blood_browser": {
-                "version": "0.1.12",
+                "version": "0.1.14",
                 "size_bytes": blood_bin.stat().st_size if blood_bin and blood_bin.exists() else None,
                 "sha256": sha256_file(blood_bin) if blood_bin else None,
             },
             "lightpanda": {
-                "version": "1.0.11",
+                "version": "1.0.12",
                 "size_bytes": lp_bin.stat().st_size if lp_bin and lp_bin.exists() else None,
                 "sha256": sha256_file(lp_bin) if lp_bin else None,
             },
             "moli": {
-                "version": "1.1.38",
+                "version": "1.1.39",
                 "size_bytes": moli_bin.stat().st_size if moli_bin and moli_bin.exists() else None,
                 "sha256": sha256_file(moli_bin) if moli_bin else None,
             },
@@ -341,7 +355,7 @@ def main() -> None:
                 "image": KITESURF_IMAGE,
                 "repo_digest": kitesurf_digest,
             },
-            "chrome_headless_shell": {"version": "chromium_headless_shell-1255"},
+            "chrome_headless_shell": chrome_headless_shell_info(),
             "camoufox": {"version": packages.get("camoufox", "0.5")},
             "http_curl_cffi": {"version": f"curl_cffi {packages.get('curl_cffi', '0.17.0')}"},
         },

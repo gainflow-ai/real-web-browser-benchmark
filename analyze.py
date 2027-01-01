@@ -357,7 +357,7 @@ def main() -> None:
             },
             "chrome_headless_shell": chrome_headless_shell_info(),
             "camoufox": {"version": packages.get("camoufox", "0.5")},
-            "http_curl_cffi": {"version": f"curl_cffi {packages.get('curl_cffi', '0.17.0')}"},
+            "http_curl_cffi": {"version": f"curl_cffi {packages.get('curl_cffi', '0.18.0')}"},
         },
         "corpus": {
             "total_urls": len(CORPUS),

@@ -88,8 +88,13 @@ def step_mem(sample: dict[str, Any]) -> float:
     return float(sample.get("pss_mib") or sample["rss_mib"])
 
 
+def whole(value: float) -> int:
+    """Round half up, the same way as the README tables."""
+    return int(value + 0.5)
+
+
 def fmt_ms(ms: float) -> str:
-    return f"{round(ms)} ms" if ms < 1000 else f"{ms / 1000:.2f} s"
+    return f"{whole(ms)} ms" if ms < 1000 else f"{ms / 1000:.2f} s"
 
 
 def same_ms(s: dict[str, Any], e: str) -> float:
@@ -207,7 +212,7 @@ def speed(s: dict[str, Any], theme: str) -> str:
     ]
     return framed(
         theme,
-        claim(faster == ["lightpanda"], "Of 7 browsers, only Lightpanda was faster than Chrome"),
+        claim(faster == ["lightpanda", "blood_browser"], "Of 7 browsers, only Lightpanda and Blood Browser beat Chrome on time"),
         f"Median time to the full page, on the {n} live pages that plain HTTP could read too",
         bars(
             [
@@ -228,18 +233,18 @@ def speed(s: dict[str, Any], theme: str) -> str:
 def four_pages(s: dict[str, Any], theme: str) -> str:
     moli, chrome = four(s, "moli"), four(s, "chrome_headless_shell")
     ok = abs(moli["wall_seconds"] / chrome["wall_seconds"] - 1) < 0.05
-    ok = ok and 0.45 < mem(moli) / mem(chrome) < 0.55
+    ok = ok and 0.35 < mem(moli) / mem(chrome) < 0.5
     order = sorted(ENGINES, key=lambda e: mem(four(s, e)))
     return framed(
         theme,
-        claim(ok, "With four pages open, Moli kept Chrome's pace on half the memory"),
+        claim(ok, "With four pages open, Moli kept Chrome's pace on under half the memory"),
         "Highest memory of the browser and all its processes, 12 pages read four at a time",
         bars(
             [
                 (
                     e,
                     mem(four(s, e)),
-                    f"{round(mem(four(s, e))):,} MiB",
+                    f"{whole(mem(four(s, e))):,} MiB",
                     f"{four(s, e)['wall_seconds']:.1f} s",
                 )
                 for e in order
@@ -290,15 +295,15 @@ def memory(s: dict[str, Any], theme: str) -> str:
         weight = 600 if e in loud else 500
         out.append(
             f'<text x="{w - right + 16}" y="{at + 7:.1f}" font-size="22" font-weight="{weight}" '
-            f'fill="{loud.get(e, t["muted"])}">{NAMES[e]} {round(end[e])}</text>'
+            f'fill="{loud.get(e, t["muted"])}">{NAMES[e]} {whole(end[e]):,}</text>'
         )
     ratio = end["kitesurf"] / end["lightpanda"]
     return framed(
         theme,
-        claim(ratio > 5, f"After {steps} page loads in one tab: Kitesurf {round(end['kitesurf'])} MiB, Lightpanda {round(end['lightpanda'])}"),
+        claim(ratio > 5, f"After {steps} page loads in one tab: Kitesurf {whole(end['kitesurf'])} MiB, Lightpanda {whole(end['lightpanda'])}"),
         "Memory in MiB after each page load, with shared memory counted once",
         f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="margin-top:20px">{"".join(out)}</svg>',
-        f"Kitesurf ran in Cloudflare's Docker image, not on Workers. Camoufox ended at {round(end['camoufox'])}, off this scale.",
+        f"Kitesurf ran in Cloudflare's Docker image, not on Workers. Camoufox ended at {whole(end['camoufox']):,}, off this scale.",
     )
 
 

@@ -2,11 +2,11 @@
   "engine": "kitesurf_4conn",
   "concurrency_setup": "4 CDP connections / 1 server",
   "pages": 12,
-  "assertions_ok": 11,
-  "errors": 0,
-  "sample_error": null,
-  "wall_seconds": 14.95,
-  "pages_per_sec": 0.8,
-  "peak_rss_mib": 809.7,
-  "peak_pss_mib": 809.8
+  "assertions_ok": 7,
+  "errors": 5,
+  "sample_error": "TimeoutError: Page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://gainflow.ai/pricing\", waiting until \"load\"\n",
+  "wall_seconds": 487.793,
+  "pages_per_sec": 0.02,
+  "peak_rss_mib": 4518.1,
+  "peak_pss_mib": 4246.2
 }

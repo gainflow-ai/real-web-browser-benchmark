@@ -2,24 +2,24 @@
   "engine": "obscura",
   "mode": "persistent_tab",
   "run": 3,
-  "baseline_rss_mib": 34.6,
-  "baseline_pss_mib": 31.9,
+  "baseline_rss_mib": 34.8,
+  "baseline_pss_mib": 32.1,
   "steps_completed": 30,
   "steps_attempted": 30,
-  "rss_step_1": 81.2,
-  "rss_step_15": 186.7,
-  "rss_step_30": 236.8,
-  "peak_rss_mib": 236.8,
-  "peak_pss_mib": 232.8,
+  "rss_step_1": 80.6,
+  "rss_step_15": 196.8,
+  "rss_step_30": 239.7,
+  "peak_rss_mib": 239.8,
+  "peak_pss_mib": 235.8,
   "samples": [
     {
       "step": 1,
       "id": "books-toscrape",
       "ok": true,
       "html_len": 50947,
-      "ms": 1043.1,
-      "rss_mib": 81.2,
-      "pss_mib": 77.5,
+      "ms": 1321.8,
+      "rss_mib": 80.6,
+      "pss_mib": 76.9,
       "error": null
     },
     {
@@ -27,29 +27,29 @@
       "id": "quotes-js",
       "ok": true,
       "html_len": 8940,
-      "ms": 748.2,
-      "rss_mib": 79.6,
-      "pss_mib": 75.9,
+      "ms": 1008.5,
+      "rss_mib": 78.9,
+      "pss_mib": 75.2,
       "error": null
     },
     {
       "step": 3,
       "id": "gainflow-pricing",
       "ok": true,
-      "html_len": 147921,
-      "ms": 1378.3,
-      "rss_mib": 127.6,
-      "pss_mib": 123.8,
+      "html_len": 149281,
+      "ms": 1524.1,
+      "rss_mib": 126.2,
+      "pss_mib": 122.5,
       "error": null
     },
     {
       "step": 4,
       "id": "react-learn",
       "ok": true,
-      "html_len": 255084,
-      "ms": 1691.1,
-      "rss_mib": 207.7,
-      "pss_mib": 203.9,
+      "html_len": 254459,
+      "ms": 1953.8,
+      "rss_mib": 204.9,
+      "pss_mib": 201.1,
       "error": null
     },
     {
@@ -57,9 +57,9 @@
       "id": "todomvc-react",
       "ok": true,
       "html_len": 3148,
-      "ms": 533.7,
-      "rss_mib": 185.2,
-      "pss_mib": 181.4,
+      "ms": 602.7,
+      "rss_mib": 192.3,
+      "pss_mib": 188.5,
       "error": null
     },
     {
@@ -67,9 +67,9 @@
       "id": "blood-lang-home",
       "ok": true,
       "html_len": 189845,
-      "ms": 1060.7,
-      "rss_mib": 224.6,
-      "pss_mib": 220.6,
+      "ms": 1341.7,
+      "rss_mib": 231.8,
+      "pss_mib": 228.0,
       "error": null
     },
     {
@@ -77,9 +77,9 @@
       "id": "books-toscrape",
       "ok": true,
       "html_len": 50947,
-      "ms": 515.7,
-      "rss_mib": 189.4,
-      "pss_mib": 185.4,
+      "ms": 604.0,
+      "rss_mib": 196.0,
+      "pss_mib": 192.0,
       "error": null
     },
     {
@@ -87,29 +87,29 @@
       "id": "quotes-js",
       "ok": true,
       "html_len": 8940,
-      "ms": 510.3,
-      "rss_mib": 186.7,
-      "pss_mib": 182.6,
+      "ms": 585.2,
+      "rss_mib": 195.4,
+      "pss_mib": 191.4,
       "error": null
     },
     {
       "step": 9,
       "id": "gainflow-pricing",
       "ok": true,
-      "html_len": 147921,
-      "ms": 967.0,
-      "rss_mib": 197.4,
-      "pss_mib": 193.4,
+      "html_len": 149281,
+      "ms": 1159.4,
+      "rss_mib": 206.4,
+      "pss_mib": 202.4,
       "error": null
     },
     {
       "step": 10,
       "id": "react-learn",
       "ok": true,
-      "html_len": 255084,
-      "ms": 1414.1,
-      "rss_mib": 216.8,
-      "pss_mib": 212.8,
+      "html_len": 254459,
+      "ms": 1447.5,
+      "rss_mib": 218.4,
+      "pss_mib": 214.3,
       "error": null
     },
     {
@@ -117,9 +117,9 @@
       "id": "todomvc-react",
       "ok": true,
       "html_len": 3148,
-      "ms": 428.0,
-      "rss_mib": 193.8,
-      "pss_mib": 189.8,
+      "ms": 441.8,
+      "rss_mib": 204.4,
+      "pss_mib": 200.3,
       "error": null
     },
     {
@@ -127,9 +127,9 @@
       "id": "blood-lang-home",
       "ok": true,
       "html_len": 189845,
-      "ms": 902.0,
-      "rss_mib": 234.2,
-      "pss_mib": 230.2,
+      "ms": 1093.6,
+      "rss_mib": 218.7,
+      "pss_mib": 214.7,
       "error": null
     },
     {
@@ -137,9 +137,9 @@
       "id": "books-toscrape",
       "ok": true,
       "html_len": 50947,
-      "ms": 520.9,
-      "rss_mib": 195.5,
-      "pss_mib": 191.4,
+      "ms": 602.2,
+      "rss_mib": 181.1,
+      "pss_mib": 177.0,
       "error": null
     },
     {
@@ -147,19 +147,19 @@
       "id": "quotes-js",
       "ok": true,
       "html_len": 8940,
-      "ms": 514.7,
-      "rss_mib": 192.7,
-      "pss_mib": 188.7,
+      "ms": 586.1,
+      "rss_mib": 180.4,
+      "pss_mib": 176.4,
       "error": null
     },
     {
       "step": 15,
       "id": "gainflow-pricing",
       "ok": true,
-      "html_len": 147921,
-      "ms": 959.2,
-      "rss_mib": 186.7,
-      "pss_mib": 182.7,
+      "html_len": 149281,
+      "ms": 1096.5,
+      "rss_mib": 196.8,
+      "pss_mib": 192.8,
       "error": null
     },
     {
@@ -167,9 +167,9 @@
       "id": "react-learn",
       "ok": true,
       "html_len": 254459,
-      "ms": 1084.1,
-      "rss_mib": 214.9,
-      "pss_mib": 210.8,
+      "ms": 1316.9,
+      "rss_mib": 217.1,
+      "pss_mib": 213.1,
       "error": null
     },
     {
@@ -177,9 +177,9 @@
       "id": "todomvc-react",
       "ok": true,
       "html_len": 3148,
-      "ms": 440.9,
-      "rss_mib": 193.9,
-      "pss_mib": 189.8,
+      "ms": 431.4,
+      "rss_mib": 201.8,
+      "pss_mib": 197.8,
       "error": null
     },
     {
@@ -187,9 +187,9 @@
       "id": "blood-lang-home",
       "ok": true,
       "html_len": 189845,
-      "ms": 893.6,
-      "rss_mib": 234.2,
-      "pss_mib": 230.1,
+      "ms": 1056.5,
+      "rss_mib": 239.2,
+      "pss_mib": 235.3,
       "error": null
     },
     {
@@ -197,9 +197,9 @@
       "id": "books-toscrape",
       "ok": true,
       "html_len": 50947,
-      "ms": 512.5,
-      "rss_mib": 193.5,
-      "pss_mib": 189.4,
+      "ms": 952.0,
+      "rss_mib": 201.7,
+      "pss_mib": 197.6,
       "error": null
     },
     {
@@ -207,19 +207,19 @@
       "id": "quotes-js",
       "ok": true,
       "html_len": 8940,
-      "ms": 506.6,
-      "rss_mib": 190.8,
-      "pss_mib": 186.7,
+      "ms": 585.4,
+      "rss_mib": 201.0,
+      "pss_mib": 197.0,
       "error": null
     },
     {
       "step": 21,
       "id": "gainflow-pricing",
       "ok": true,
-      "html_len": 147921,
-      "ms": 913.5,
-      "rss_mib": 201.5,
-      "pss_mib": 197.4,
+      "html_len": 149281,
+      "ms": 1152.4,
+      "rss_mib": 209.7,
+      "pss_mib": 205.6,
       "error": null
     },
     {
@@ -227,9 +227,9 @@
       "id": "react-learn",
       "ok": true,
       "html_len": 254459,
-      "ms": 1158.3,
-      "rss_mib": 216.4,
-      "pss_mib": 212.3,
+      "ms": 1497.1,
+      "rss_mib": 217.1,
+      "pss_mib": 213.1,
       "error": null
     },
     {
@@ -237,9 +237,9 @@
       "id": "todomvc-react",
       "ok": true,
       "html_len": 3148,
-      "ms": 425.1,
-      "rss_mib": 193.5,
-      "pss_mib": 189.4,
+      "ms": 454.1,
+      "rss_mib": 202.4,
+      "pss_mib": 198.3,
       "error": null
     },
     {
@@ -247,9 +247,9 @@
       "id": "blood-lang-home",
       "ok": true,
       "html_len": 189845,
-      "ms": 807.8,
-      "rss_mib": 234.7,
-      "pss_mib": 230.7,
+      "ms": 1255.7,
+      "rss_mib": 239.8,
+      "pss_mib": 235.8,
       "error": null
     },
     {
@@ -257,9 +257,9 @@
       "id": "books-toscrape",
       "ok": true,
       "html_len": 50947,
-      "ms": 529.8,
-      "rss_mib": 195.4,
-      "pss_mib": 191.4,
+      "ms": 602.3,
+      "rss_mib": 202.2,
+      "pss_mib": 198.1,
       "error": null
     },
     {
@@ -267,19 +267,19 @@
       "id": "quotes-js",
       "ok": true,
       "html_len": 8940,
-      "ms": 508.2,
-      "rss_mib": 192.7,
-      "pss_mib": 188.7,
+      "ms": 587.6,
+      "rss_mib": 176.3,
+      "pss_mib": 172.2,
       "error": null
     },
     {
       "step": 27,
       "id": "gainflow-pricing",
       "ok": true,
-      "html_len": 147921,
-      "ms": 962.7,
-      "rss_mib": 204.0,
-      "pss_mib": 199.9,
+      "html_len": 149281,
+      "ms": 1170.6,
+      "rss_mib": 195.4,
+      "pss_mib": 191.4,
       "error": null
     },
     {
@@ -287,9 +287,9 @@
       "id": "react-learn",
       "ok": true,
       "html_len": 254459,
-      "ms": 1137.0,
-      "rss_mib": 217.7,
-      "pss_mib": 213.7,
+      "ms": 1330.5,
+      "rss_mib": 223.7,
+      "pss_mib": 219.7,
       "error": null
     },
     {
@@ -297,9 +297,9 @@
       "id": "todomvc-react",
       "ok": true,
       "html_len": 3148,
-      "ms": 434.8,
-      "rss_mib": 195.3,
-      "pss_mib": 191.2,
+      "ms": 434.3,
+      "rss_mib": 202.5,
+      "pss_mib": 198.4,
       "error": null
     },
     {
@@ -307,9 +307,9 @@
       "id": "blood-lang-home",
       "ok": true,
       "html_len": 189845,
-      "ms": 804.7,
-      "rss_mib": 236.8,
-      "pss_mib": 232.8,
+      "ms": 1101.8,
+      "rss_mib": 239.7,
+      "pss_mib": 235.7,
       "error": null
     }
   ]

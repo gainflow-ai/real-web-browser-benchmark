@@ -2,11 +2,11 @@
   "engine": "obscura",
   "concurrency_setup": "4 contexts / 1 browser",
   "pages": 12,
-  "assertions_ok": 12,
-  "errors": 0,
-  "sample_error": null,
-  "wall_seconds": 13.811,
-  "pages_per_sec": 0.87,
-  "peak_rss_mib": 399.2,
-  "peak_pss_mib": 389.1
+  "assertions_ok": 9,
+  "errors": 3,
+  "sample_error": "TimeoutError: Page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://nextjs.org/docs\", waiting until \"load\"\n",
+  "wall_seconds": 43.534,
+  "pages_per_sec": 0.28,
+  "peak_rss_mib": 357.3,
+  "peak_pss_mib": 347.2
 }

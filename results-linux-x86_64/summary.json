@@ -1,22 +1,22 @@
 {
-  "run_date": "2026-12-30",
+  "run_date": "2027-01-01",
   "host": {
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
     "machine": "x86_64",
-    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
     "cpu_count": 4,
     "ram_gib": 15.6,
     "rosetta_python": false,
     "python": "3.12.16",
     "packages": {
-      "curl_cffi": "0.17.0",
+      "curl_cffi": "0.18.0",
       "playwright": "1.62.0",
       "camoufox": "0.5.11",
       "selectolax": "1.0.2",
       "html-to-markdown": "3.24.0"
     },
     "rounds": 3,
-    "run_utc": "2026-12-30T11:25:13Z"
+    "run_utc": "2027-01-01T23:03:33Z"
   },
   "extractor": {
     "parser": "selectolax 1.0.2 (Lexbor)",
@@ -24,19 +24,19 @@
   },
   "binaries": {
     "blood_browser": {
-      "version": "0.1.12",
-      "size_bytes": 27577800,
-      "sha256": "d524402e482037fadcc42c19e8c83285f8bb3b5443ee7105deafb7d771e08c08"
+      "version": "0.1.14",
+      "size_bytes": 28570368,
+      "sha256": "54abd7f0cb42145f693a6f00c7dc41aefec8b1a920459214084040d1412be7ef"
     },
     "lightpanda": {
-      "version": "1.0.11",
-      "size_bytes": 78132552,
-      "sha256": "8734662871929c56651670a4ce382d5a08e8aa701db5cff333fff8296a1ec120"
+      "version": "1.0.12",
+      "size_bytes": 79492424,
+      "sha256": "a7b96c2317f02e88c268587a1907834b88dcb89705d402bdd8928620202cb060"
     },
     "moli": {
-      "version": "1.1.38",
-      "size_bytes": 118999728,
-      "sha256": "67453c39d1b5657b2f8d8ac2831790c9cf1254edee17bec15762315e8ed163ba"
+      "version": "1.1.39",
+      "size_bytes": 117660272,
+      "sha256": "5b6e83b939dda8649bf5288da273dc9cd110d7522f35cf8ed60c0115e8ae1205"
     },
     "obscura": {
       "version": "0.3.0",
@@ -49,13 +49,14 @@
       "repo_digest": "ghcr.io/cloudflare/kitesurf@sha256:1eb607fb2cf06866323eb72e911829c3ca9c682eebea15d3460013e7d5d0ee67"
     },
     "chrome_headless_shell": {
-      "version": "chromium_headless_shell-1255"
+      "version": "chromium_headless_shell-1234",
+      "browser_version": "151.0.7922.34"
     },
     "camoufox": {
       "version": "0.5.11"
     },
     "http_curl_cffi": {
-      "version": "curl_cffi 0.17.0"
+      "version": "curl_cffi 0.18.0"
     }
   },
   "corpus": {
@@ -113,15 +114,15 @@
           "total": 8
         }
       },
-      "p50_ms_all_runs": 144.2,
-      "p95_ms_all_runs": 265.0,
-      "p50_ms_url_medians": 155.5,
-      "p95_ms_url_medians": 230.1,
-      "median_recall_vs_chrome": 0.999,
+      "p50_ms_all_runs": 122.4,
+      "p95_ms_all_runs": 223.6,
+      "p50_ms_url_medians": 116.9,
+      "p95_ms_url_medians": 203.5,
+      "median_recall_vs_chrome": 1.0,
       "p10_recall_vs_chrome": 0.9,
-      "peak_rss_mib": 73.8,
+      "peak_rss_mib": 73.4,
       "peak_pss_mib": null,
-      "http_pages_net_p50_ms": 155.5
+      "http_pages_net_p50_ms": 116.9
     },
     "lightpanda": {
       "rounds": 3,
@@ -161,15 +162,15 @@
           "total": 8
         }
       },
-      "p50_ms_all_runs": 823.5,
-      "p95_ms_all_runs": 2731.8,
-      "p50_ms_url_medians": 824.0,
-      "p95_ms_url_medians": 2603.7,
+      "p50_ms_all_runs": 797.7,
+      "p95_ms_all_runs": 3236.2,
+      "p50_ms_url_medians": 812.1,
+      "p95_ms_url_medians": 2943.7,
       "median_recall_vs_chrome": 1.0,
       "p10_recall_vs_chrome": 1.0,
-      "peak_rss_mib": 135.8,
-      "peak_pss_mib": 133.2,
-      "http_pages_net_p50_ms": 311.8
+      "peak_rss_mib": 137.8,
+      "peak_pss_mib": 135.2,
+      "http_pages_net_p50_ms": 308.8
     },
     "moli": {
       "rounds": 3,
@@ -209,15 +210,15 @@
           "total": 8
         }
       },
-      "p50_ms_all_runs": 1179.6,
-      "p95_ms_all_runs": 6190.5,
-      "p50_ms_url_medians": 1184.6,
-      "p95_ms_url_medians": 4766.3,
+      "p50_ms_all_runs": 1068.2,
+      "p95_ms_all_runs": 6180.5,
+      "p50_ms_url_medians": 1047.0,
+      "p95_ms_url_medians": 4836.8,
       "median_recall_vs_chrome": 1.0,
       "p10_recall_vs_chrome": 1.0,
-      "peak_rss_mib": 259.5,
-      "peak_pss_mib": 248.4,
-      "http_pages_net_p50_ms": 624.8
+      "peak_rss_mib": 272.0,
+      "peak_pss_mib": 265.9,
+      "http_pages_net_p50_ms": 541.6
     },
     "obscura": {
       "rounds": 3,
@@ -307,15 +308,15 @@
           "total": 8
         }
       },
-      "p50_ms_all_runs": 947.5,
-      "p95_ms_all_runs": 6280.9,
-      "p50_ms_url_medians": 953.4,
-      "p95_ms_url_medians": 4776.6,
+      "p50_ms_all_runs": 983.7,
+      "p95_ms_all_runs": 6271.1,
+      "p50_ms_url_medians": 972.5,
+      "p95_ms_url_medians": 4883.9,
       "median_recall_vs_chrome": 1.0,
       "p10_recall_vs_chrome": 1.0,
-      "peak_rss_mib": 840.6,
-      "peak_pss_mib": 481.3,
-      "http_pages_net_p50_ms": 417.8
+      "peak_rss_mib": 855.2,
+      "peak_pss_mib": 500.4,
+      "http_pages_net_p50_ms": 491.5
     },
     "blood_browser": {
       "rounds": 3,
@@ -4397,14 +4398,14 @@
       "pages": 12,
       "assertions_ok": 8,
       "errors": 0,
-      "wall_seconds": 0.51,
-      "pages_per_sec": 23.53,
-      "peak_rss_mib": 73.8,
+      "wall_seconds": 0.497,
+      "pages_per_sec": 24.14,
+      "peak_rss_mib": 73.4,
       "runs": [
         {
           "assertions_ok": 8,
-          "wall_seconds": 0.51,
-          "peak_rss_mib": 73.8,
+          "wall_seconds": 0.497,
+          "peak_rss_mib": 73.4,
           "peak_pss_mib": null
         }
       ]
@@ -4706,22 +4707,22 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 107.9,
-          "median_net_ms": 107.9,
+          "median_ms": 38.7,
+          "median_net_ms": 38.7,
           "median_recall": 0.853
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 139.2,
-          "median_net_ms": 139.2,
+          "median_ms": 97.4,
+          "median_net_ms": 97.4,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 163.2,
-          "median_net_ms": 163.2,
+          "median_ms": 126.4,
+          "median_net_ms": 126.4,
           "median_recall": 1.0
         },
         "obscura": {
@@ -4734,8 +4735,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 232.1,
-          "median_net_ms": 232.1,
+          "median_ms": 276.9,
+          "median_net_ms": 276.9,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -4768,22 +4769,22 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 59.8,
-          "median_net_ms": 59.8,
+          "median_ms": 34.4,
+          "median_net_ms": 34.4,
           "median_recall": 1.0
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 128.2,
-          "median_net_ms": 128.2,
+          "median_ms": 132.9,
+          "median_net_ms": 132.9,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 245.9,
-          "median_net_ms": 245.9,
+          "median_ms": 226.2,
+          "median_net_ms": 226.2,
           "median_recall": 1.0
         },
         "obscura": {
@@ -4796,8 +4797,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 265.3,
-          "median_net_ms": 265.3,
+          "median_ms": 330.0,
+          "median_net_ms": 330.0,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -4830,22 +4831,22 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 128.0,
-          "median_net_ms": 128.0,
+          "median_ms": 204.0,
+          "median_net_ms": 204.0,
           "median_recall": 0.999
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 462.7,
-          "median_net_ms": 462.7,
+          "median_ms": 336.0,
+          "median_net_ms": 336.0,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 529.2,
-          "median_net_ms": 529.2,
+          "median_ms": 480.9,
+          "median_net_ms": 480.9,
           "median_recall": 1.0
         },
         "obscura": {
@@ -4858,8 +4859,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 597.2,
-          "median_net_ms": 597.2,
+          "median_ms": 589.7,
+          "median_net_ms": 589.7,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -4892,23 +4893,23 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 104.2,
-          "median_net_ms": 104.2,
-          "median_recall": 0.999
+          "median_ms": 162.0,
+          "median_net_ms": 162.0,
+          "median_recall": 0.994
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 193.0,
-          "median_net_ms": 193.0,
-          "median_recall": 0.999
+          "median_ms": 305.7,
+          "median_net_ms": 305.7,
+          "median_recall": 0.994
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 358.9,
-          "median_net_ms": 358.9,
-          "median_recall": 0.999
+          "median_ms": 426.6,
+          "median_net_ms": 426.6,
+          "median_recall": 0.994
         },
         "obscura": {
           "passed_rounds": 3,
@@ -4920,8 +4921,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 273.4,
-          "median_net_ms": 273.4,
+          "median_ms": 367.8,
+          "median_net_ms": 367.8,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -4954,23 +4955,23 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 155.5,
-          "median_net_ms": 155.5,
+          "median_ms": 145.0,
+          "median_net_ms": 145.0,
           "median_recall": 1.0
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 282.1,
-          "median_net_ms": 282.1,
-          "median_recall": 0.918
+          "median_ms": 190.3,
+          "median_net_ms": 190.3,
+          "median_recall": 0.953
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 232.8,
-          "median_net_ms": 232.8,
-          "median_recall": 0.889
+          "median_ms": 220.3,
+          "median_net_ms": 220.3,
+          "median_recall": 0.945
         },
         "obscura": {
           "passed_rounds": 3,
@@ -4982,8 +4983,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 252.5,
-          "median_net_ms": 252.5,
+          "median_ms": 269.4,
+          "median_net_ms": 269.4,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5016,22 +5017,22 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 214.4,
-          "median_net_ms": 214.4,
+          "median_ms": 318.3,
+          "median_net_ms": 318.3,
           "median_recall": 1.0
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 311.8,
-          "median_net_ms": 311.8,
+          "median_ms": 471.5,
+          "median_net_ms": 471.5,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 306.5,
-          "median_net_ms": 306.5,
+          "median_ms": 623.8,
+          "median_net_ms": 623.8,
           "median_recall": 1.0
         },
         "obscura": {
@@ -5044,8 +5045,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 389.6,
-          "median_net_ms": 389.6,
+          "median_ms": 608.3,
+          "median_net_ms": 608.3,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5078,22 +5079,22 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 75.5,
-          "median_net_ms": 75.5,
+          "median_ms": 67.0,
+          "median_net_ms": 67.0,
           "median_recall": 1.0
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 462.8,
-          "median_net_ms": 462.8,
+          "median_ms": 357.2,
+          "median_net_ms": 357.2,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 635.5,
-          "median_net_ms": 635.5,
+          "median_ms": 574.4,
+          "median_net_ms": 574.4,
           "median_recall": 1.0
         },
         "obscura": {
@@ -5106,8 +5107,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 417.8,
-          "median_net_ms": 417.8,
+          "median_ms": 491.5,
+          "median_net_ms": 491.5,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5140,22 +5141,22 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 177.6,
-          "median_net_ms": 177.6,
+          "median_ms": 160.3,
+          "median_net_ms": 160.3,
           "median_recall": 1.0
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 293.0,
-          "median_net_ms": 293.0,
+          "median_ms": 235.3,
+          "median_net_ms": 235.3,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 861.8,
-          "median_net_ms": 861.8,
+          "median_ms": 911.7,
+          "median_net_ms": 911.7,
           "median_recall": 1.0
         },
         "obscura": {
@@ -5168,8 +5169,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 640.5,
-          "median_net_ms": 640.5,
+          "median_ms": 542.8,
+          "median_net_ms": 542.8,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5202,23 +5203,23 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 92.0,
-          "median_net_ms": 92.0,
+          "median_ms": 91.1,
+          "median_net_ms": 91.1,
           "median_recall": 1.0
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 471.7,
-          "median_net_ms": 471.7,
+          "median_ms": 492.5,
+          "median_net_ms": 492.5,
           "median_recall": 0.999
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1191.2,
-          "median_net_ms": 1191.2,
-          "median_recall": 0.997
+          "median_ms": 1137.8,
+          "median_net_ms": 1137.8,
+          "median_recall": 1.0
         },
         "obscura": {
           "passed_rounds": 3,
@@ -5230,8 +5231,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 847.7,
-          "median_net_ms": 847.7,
+          "median_ms": 890.5,
+          "median_net_ms": 890.5,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5264,22 +5265,22 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 121.1,
-          "median_net_ms": 121.1,
+          "median_ms": 199.2,
+          "median_net_ms": 199.2,
           "median_recall": 1.0
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 149.3,
-          "median_net_ms": 149.3,
+          "median_ms": 230.8,
+          "median_net_ms": 230.8,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 161.4,
-          "median_net_ms": 161.4,
+          "median_ms": 261.0,
+          "median_net_ms": 261.0,
           "median_recall": 1.0
         },
         "obscura": {
@@ -5292,8 +5293,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 187.7,
-          "median_net_ms": 187.7,
+          "median_ms": 253.7,
+          "median_net_ms": 253.7,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5326,23 +5327,23 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 271.1,
-          "median_net_ms": 271.1,
+          "median_ms": 124.5,
+          "median_net_ms": 124.5,
           "median_recall": 0.816
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 959.3,
-          "median_net_ms": 459.3,
+          "median_ms": 848.1,
+          "median_net_ms": 348.1,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1568.5,
-          "median_net_ms": 1068.5,
-          "median_recall": 0.99
+          "median_ms": 1052.5,
+          "median_net_ms": 552.5,
+          "median_recall": 1.0
         },
         "obscura": {
           "passed_rounds": 3,
@@ -5354,8 +5355,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1149.4,
-          "median_net_ms": 649.4,
+          "median_ms": 986.0,
+          "median_net_ms": 486.0,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5388,22 +5389,22 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 203.7,
-          "median_net_ms": 203.7,
+          "median_ms": 138.9,
+          "median_net_ms": 138.9,
           "median_recall": 0.982
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 884.8,
-          "median_net_ms": 384.8,
+          "median_ms": 808.8,
+          "median_net_ms": 308.8,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1448.3,
-          "median_net_ms": 948.3,
+          "median_ms": 1193.0,
+          "median_net_ms": 693.0,
           "median_recall": 1.0
         },
         "obscura": {
@@ -5416,8 +5417,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1246.2,
-          "median_net_ms": 746.2,
+          "median_ms": 1215.3,
+          "median_net_ms": 715.3,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5450,23 +5451,23 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 188.5,
-          "median_net_ms": 188.5,
-          "median_recall": 0.944
+          "median_ms": 122.4,
+          "median_net_ms": 122.4,
+          "median_recall": 0.913
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 894.4,
-          "median_net_ms": 394.4,
-          "median_recall": 0.958
+          "median_ms": 874.2,
+          "median_net_ms": 374.2,
+          "median_recall": 0.95
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1168.3,
-          "median_net_ms": 668.3,
-          "median_recall": 1.0
+          "median_ms": 1041.6,
+          "median_net_ms": 541.6,
+          "median_recall": 0.988
         },
         "obscura": {
           "passed_rounds": 2,
@@ -5478,8 +5479,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1130.1,
-          "median_net_ms": 630.1,
+          "median_ms": 1119.0,
+          "median_net_ms": 619.0,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5512,22 +5513,22 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 162.0,
-          "median_net_ms": 162.0,
+          "median_ms": 97.6,
+          "median_net_ms": 97.6,
           "median_recall": 1.0
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 858.5,
-          "median_net_ms": 358.5,
+          "median_ms": 822.4,
+          "median_net_ms": 322.4,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 875.8,
-          "median_net_ms": 375.8,
+          "median_ms": 772.8,
+          "median_net_ms": 272.8,
           "median_recall": 1.0
         },
         "obscura": {
@@ -5540,8 +5541,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 871.1,
-          "median_net_ms": 371.1,
+          "median_ms": 765.4,
+          "median_net_ms": 265.4,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5574,23 +5575,23 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 75.4,
-          "median_net_ms": 75.4,
+          "median_ms": 64.6,
+          "median_net_ms": 64.6,
           "median_recall": 1.0
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 638.0,
-          "median_net_ms": 138.0,
-          "median_recall": 0.946
+          "median_ms": 698.8,
+          "median_net_ms": 198.8,
+          "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 836.6,
-          "median_net_ms": 336.6,
-          "median_recall": 0.946
+          "median_ms": 828.6,
+          "median_net_ms": 328.6,
+          "median_recall": 1.0
         },
         "obscura": {
           "passed_rounds": 3,
@@ -5602,8 +5603,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 830.3,
-          "median_net_ms": 330.3,
+          "median_ms": 814.8,
+          "median_net_ms": 314.8,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5636,22 +5637,22 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 195.0,
-          "median_net_ms": 195.0,
+          "median_ms": 78.3,
+          "median_net_ms": 78.3,
           "median_recall": 1.0
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 707.0,
-          "median_net_ms": 207.0,
+          "median_ms": 635.1,
+          "median_net_ms": 135.1,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 940.9,
-          "median_net_ms": 440.9,
+          "median_ms": 815.3,
+          "median_net_ms": 315.3,
           "median_recall": 1.0
         },
         "obscura": {
@@ -5664,8 +5665,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 833.7,
-          "median_net_ms": 333.7,
+          "median_ms": 790.3,
+          "median_net_ms": 290.3,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5698,22 +5699,22 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 66.1,
-          "median_net_ms": 66.1,
+          "median_ms": 45.9,
+          "median_net_ms": 45.9,
           "median_recall": 0.99
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 672.4,
-          "median_net_ms": 172.4,
+          "median_ms": 632.0,
+          "median_net_ms": 132.0,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1178.0,
-          "median_net_ms": 678.0,
+          "median_ms": 989.1,
+          "median_net_ms": 489.1,
           "median_recall": 1.0
         },
         "obscura": {
@@ -5726,8 +5727,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 705.4,
-          "median_net_ms": 205.4,
+          "median_ms": 720.2,
+          "median_net_ms": 220.2,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5760,23 +5761,23 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 190.0,
-          "median_net_ms": 190.0,
+          "median_ms": 175.2,
+          "median_net_ms": 175.2,
           "median_recall": 0.899
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 789.4,
-          "median_net_ms": 289.4,
+          "median_ms": 815.5,
+          "median_net_ms": 315.5,
           "median_recall": 0.988
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 933.5,
-          "median_net_ms": 433.5,
-          "median_recall": 0.968
+          "median_ms": 932.5,
+          "median_net_ms": 432.5,
+          "median_recall": 0.988
         },
         "obscura": {
           "passed_rounds": 3,
@@ -5788,8 +5789,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 895.4,
-          "median_net_ms": 395.4,
+          "median_ms": 959.0,
+          "median_net_ms": 459.0,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5822,23 +5823,23 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 230.5,
-          "median_net_ms": 230.5,
-          "median_recall": 0.969
+          "median_ms": 116.2,
+          "median_net_ms": 116.2,
+          "median_recall": 0.98
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1056.7,
-          "median_net_ms": 556.7,
-          "median_recall": 0.983
+          "median_ms": 1016.4,
+          "median_net_ms": 516.4,
+          "median_recall": 0.994
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1531.3,
-          "median_net_ms": 1031.3,
-          "median_recall": 0.988
+          "median_ms": 1542.8,
+          "median_net_ms": 1042.8,
+          "median_recall": 0.994
         },
         "obscura": {
           "passed_rounds": 3,
@@ -5850,8 +5851,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1011.4,
-          "median_net_ms": 511.4,
+          "median_ms": 1054.1,
+          "median_net_ms": 554.1,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5884,22 +5885,22 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 226.6,
-          "median_net_ms": 226.6,
+          "median_ms": 150.2,
+          "median_net_ms": 150.2,
           "median_recall": 0.984
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1057.5,
-          "median_net_ms": 557.5,
+          "median_ms": 995.9,
+          "median_net_ms": 495.9,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1449.2,
-          "median_net_ms": 949.2,
+          "median_ms": 1567.3,
+          "median_net_ms": 1067.3,
           "median_recall": 1.0
         },
         "obscura": {
@@ -5912,8 +5913,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1191.4,
-          "median_net_ms": 691.4,
+          "median_ms": 1208.1,
+          "median_net_ms": 708.1,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -5946,22 +5947,22 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 206.1,
-          "median_net_ms": 206.1,
+          "median_ms": 116.9,
+          "median_net_ms": 116.9,
           "median_recall": 1.0
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1020.7,
-          "median_net_ms": 520.7,
+          "median_ms": 922.5,
+          "median_net_ms": 422.5,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1290.4,
-          "median_net_ms": 790.4,
+          "median_ms": 1258.9,
+          "median_net_ms": 758.9,
           "median_recall": 1.0
         },
         "obscura": {
@@ -5974,8 +5975,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1127.1,
-          "median_net_ms": 627.1,
+          "median_ms": 1080.0,
+          "median_net_ms": 580.0,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6008,23 +6009,23 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 113.3,
-          "median_net_ms": 113.3,
-          "median_recall": 0.996
+          "median_ms": 71.8,
+          "median_net_ms": 71.8,
+          "median_recall": 1.0
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 624.3,
-          "median_net_ms": 124.3,
+          "median_ms": 607.6,
+          "median_net_ms": 107.6,
           "median_recall": 0.997
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2298.0,
-          "median_net_ms": 1798.0,
-          "median_recall": 0.982
+          "median_ms": 2235.9,
+          "median_net_ms": 1735.9,
+          "median_recall": 0.987
         },
         "obscura": {
           "passed_rounds": 3,
@@ -6036,8 +6037,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 1594.7,
-          "median_net_ms": 1094.7,
+          "median_ms": 1818.6,
+          "median_net_ms": 1318.6,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6077,15 +6078,15 @@
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2389.0,
-          "median_net_ms": 389.0,
+          "median_ms": 2532.5,
+          "median_net_ms": 532.5,
           "median_recall": 0.966
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 6231.0,
-          "median_net_ms": 4231.0,
+          "median_ms": 6189.3,
+          "median_net_ms": 4189.3,
           "median_recall": 0.998
         },
         "obscura": {
@@ -6098,8 +6099,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 6282.0,
-          "median_net_ms": 4282.0,
+          "median_ms": 6298.2,
+          "median_net_ms": 4298.2,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6139,15 +6140,15 @@
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2751.6,
-          "median_net_ms": 751.6,
+          "median_ms": 3239.4,
+          "median_net_ms": 1239.4,
           "median_recall": 0.939
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2976.1,
-          "median_net_ms": 976.1,
+          "median_ms": 3183.7,
+          "median_net_ms": 1183.7,
           "median_recall": 1.0
         },
         "obscura": {
@@ -6160,8 +6161,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2936.6,
-          "median_net_ms": 936.6,
+          "median_ms": 3155.4,
+          "median_net_ms": 1155.4,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6201,15 +6202,15 @@
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2283.5,
-          "median_net_ms": 283.5,
+          "median_ms": 2407.4,
+          "median_net_ms": 407.4,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2508.4,
-          "median_net_ms": 508.4,
+          "median_ms": 2682.4,
+          "median_net_ms": 682.4,
           "median_recall": 1.0
         },
         "obscura": {
@@ -6222,8 +6223,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2462.9,
-          "median_net_ms": 462.9,
+          "median_ms": 2569.9,
+          "median_net_ms": 569.9,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6263,15 +6264,15 @@
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 12460.1,
-          "median_net_ms": 10460.1,
+          "median_ms": 12563.7,
+          "median_net_ms": 10563.7,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 12832.3,
-          "median_net_ms": 10832.3,
+          "median_ms": 12883.2,
+          "median_net_ms": 10883.2,
           "median_recall": 1.0
         },
         "obscura": {
@@ -6284,8 +6285,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 12770.6,
-          "median_net_ms": 10770.6,
+          "median_ms": 12855.6,
+          "median_net_ms": 10855.6,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6325,15 +6326,15 @@
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2423.0,
-          "median_net_ms": 423.0,
+          "median_ms": 2582.4,
+          "median_net_ms": 582.4,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2315.0,
-          "median_net_ms": 315.0,
+          "median_ms": 2673.3,
+          "median_net_ms": 673.3,
           "median_recall": 1.0
         },
         "obscura": {
@@ -6346,8 +6347,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2607.6,
-          "median_net_ms": 607.6,
+          "median_ms": 2797.8,
+          "median_net_ms": 797.8,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6387,15 +6388,15 @@
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2125.4,
-          "median_net_ms": 125.4,
+          "median_ms": 2112.9,
+          "median_net_ms": 112.9,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2347.3,
-          "median_net_ms": 347.3,
+          "median_ms": 2181.4,
+          "median_net_ms": 181.4,
           "median_recall": 1.0
         },
         "obscura": {
@@ -6408,8 +6409,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2268.5,
-          "median_net_ms": 268.5,
+          "median_ms": 2269.8,
+          "median_net_ms": 269.8,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6449,15 +6450,15 @@
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2055.5,
-          "median_net_ms": 55.5,
+          "median_ms": 2050.4,
+          "median_net_ms": 50.4,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2224.3,
-          "median_net_ms": 224.3,
+          "median_ms": 2149.0,
+          "median_net_ms": 149.0,
           "median_recall": 1.0
         },
         "obscura": {
@@ -6470,8 +6471,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2152.1,
-          "median_net_ms": 152.1,
+          "median_ms": 2178.7,
+          "median_net_ms": 178.7,
           "median_recall": 1.0
         },
         "blood_browser": {
@@ -6504,22 +6505,22 @@
         "http_curl_cffi": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 111.8,
-          "median_net_ms": 111.8,
+          "median_ms": 107.1,
+          "median_net_ms": 107.1,
           "median_recall": 0.976
         },
         "lightpanda": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2321.4,
-          "median_net_ms": 321.4,
+          "median_ms": 2304.1,
+          "median_net_ms": 304.1,
           "median_recall": 1.0
         },
         "moli": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2624.8,
-          "median_net_ms": 624.8,
+          "median_ms": 2634.2,
+          "median_net_ms": 634.2,
           "median_recall": 1.0
         },
         "obscura": {
@@ -6532,8 +6533,8 @@
         "chrome_headless_shell": {
           "passed_rounds": 3,
           "total_rounds": 3,
-          "median_ms": 2488.5,
-          "median_net_ms": 488.5,
+          "median_ms": 2505.2,
+          "median_net_ms": 505.2,
           "median_recall": 1.0
         },
         "blood_browser": {

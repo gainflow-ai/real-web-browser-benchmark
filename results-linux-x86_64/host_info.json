@@ -1,18 +1,18 @@
 {
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
   "machine": "x86_64",
-  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
   "cpu_count": 4,
   "ram_gib": 15.6,
   "rosetta_python": false,
   "python": "3.12.16",
   "packages": {
-    "curl_cffi": "0.17.0",
+    "curl_cffi": "0.18.0",
     "playwright": "1.62.0",
     "camoufox": "0.5.11",
     "selectolax": "1.0.2",
     "html-to-markdown": "3.24.0"
   },
   "rounds": 3,
-  "run_utc": "2026-12-30T11:25:13Z"
+  "run_utc": "2027-01-01T21:51:48Z"
 }

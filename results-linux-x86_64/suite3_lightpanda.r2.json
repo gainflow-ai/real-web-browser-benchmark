@@ -5,8 +5,8 @@
   "assertions_ok": 1,
   "errors": 11,
   "sample_error": "Error: Browser.new_context: Protocol error (Target.createBrowserContext): Cannot have more than one browser context at a time",
-  "wall_seconds": 0.279,
-  "pages_per_sec": 43.01,
-  "peak_rss_mib": 27.7,
-  "peak_pss_mib": 25.2
+  "wall_seconds": 0.172,
+  "pages_per_sec": 69.77,
+  "peak_rss_mib": 32.5,
+  "peak_pss_mib": 29.9
 }
